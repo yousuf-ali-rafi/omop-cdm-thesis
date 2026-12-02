@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P2_sources" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.44.0">
+  <bpmn:process id="P2_sources" name="Phase 2 - Sources, Staging + Source-to-Standard Concept Mapping (x3)" isExecutable="false">
+    <bpmn:startEvent id="S" name="Start">
+      <bpmn:documentation>Phase 2 reads each raw source from disk and prepares its mapping. The three pipelines are independent and run side by side.</bpmn:documentation>
+      <bpmn:outgoing>f_s_fork</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="FORK" name="">
+      <bpmn:documentation>Parallel split: the three database pipelines are independent and run side by side.</bpmn:documentation>
+      <bpmn:incoming>f_s_fork</bpmn:incoming>
+      <bpmn:outgoing>e_0_0</bpmn:outgoing>
+      <bpmn:outgoing>e_1_0</bpmn:outgoing>
+      <bpmn:outgoing>e_2_0</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:scriptTask id="P1a" name="LOAD healthcare CSV (INSERT ... VALUES) -&gt; omop_1 stg_healthcare">
+      <bpmn:documentation>SQL Server 2022 RTM: BULK INSERT / OPENROWSET failed or stalled, so the 55,500 rows are embedded as INSERT ... VALUES batches of 1,000 rows (generated once with Python) into an all-text staging table.</bpmn:documentation>
+      <bpmn:incoming>e_0_0</bpmn:incoming>
+      <bpmn:outgoing>e_0_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P1b" name="Build src_to_concept (free text -&#62; standard ids)">
+      <bpmn:documentation>Curated table: each diagnosis / medication label -&gt; standard SNOMED CT or RxNorm ingredient concept (e.g. Diabetes -&gt; 201820, Paracetamol -&gt; 1125315). Unmatched -&gt; 0.</bpmn:documentation>
+      <bpmn:incoming>e_0_1</bpmn:incoming>
+      <bpmn:outgoing>e_join_0</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P2a" name="LOAD 7 Synthea CSVs (INSERT ... VALUES) -&gt; omop_2 s_* staging">
+      <bpmn:documentation>patients, encounters, conditions, medications, immunizations, procedures and observations embedded as INSERT ... VALUES batches into s_patients ... s_observations.</bpmn:documentation>
+      <bpmn:incoming>e_1_0</bpmn:incoming>
+      <bpmn:outgoing>e_1_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P2b" name="Build code_to_standard crosswalk">
+      <bpmn:documentation>From CONCEPT + CONCEPT_RELATIONSHIP 'Maps to': each source code (SNOMED / RxNorm / CVX / LOINC) is resolved to its STANDARD concept_id; already-standard codes map to themselves.</bpmn:documentation>
+      <bpmn:incoming>e_1_1</bpmn:incoming>
+      <bpmn:outgoing>e_join_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P3a" name="CLEAN + LOAD 3 gov CSVs -&gt; omop_3 stg_biopsy / stg_hospitals / stg_cardusage">
+      <bpmn:documentation>data.gov.lt (CC BY 4.0): UTF-8 with diacritics; age band 10-19 shown as 19-Oct repaired; personal codes in scientific notation replaced by a surrogate key; rows embedded as INSERT ... VALUES batches.</bpmn:documentation>
+      <bpmn:incoming>e_2_0</bpmn:incoming>
+      <bpmn:outgoing>e_2_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P3b" name="Build gov_concept seed + validate vs CONCEPT">
+      <bpmn:documentation>Seeds standard concept_ids for diabetes mellitus, hypertension, kidney disease and kidney biopsy; any id that is not a valid STANDARD concept is degraded to 0 so later foreign-key constraints cannot fail.</bpmn:documentation>
+      <bpmn:incoming>e_2_1</bpmn:incoming>
+      <bpmn:outgoing>e_join_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="JOIN" name="">
+      <bpmn:documentation>Join: all three pipelines complete before the next phase.</bpmn:documentation>
+      <bpmn:incoming>e_join_0</bpmn:incoming>
+      <bpmn:incoming>e_join_1</bpmn:incoming>
+      <bpmn:incoming>e_join_2</bpmn:incoming>
+      <bpmn:outgoing>f_join_e</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:endEvent id="E" name="Staging + concept maps ready (3 sources)">
+      <bpmn:documentation>Every raw source is staged and has a source-to-standard concept map; ready for the clinical transform.</bpmn:documentation>
+      <bpmn:incoming>f_join_e</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_s_fork" sourceRef="S" targetRef="FORK" />
+    <bpmn:sequenceFlow id="e_0_0" sourceRef="FORK" targetRef="P1a" />
+    <bpmn:sequenceFlow id="e_0_1" sourceRef="P1a" targetRef="P1b" />
+    <bpmn:sequenceFlow id="e_1_0" sourceRef="FORK" targetRef="P2a" />
+    <bpmn:sequenceFlow id="e_1_1" sourceRef="P2a" targetRef="P2b" />
+    <bpmn:sequenceFlow id="e_2_0" sourceRef="FORK" targetRef="P3a" />
+    <bpmn:sequenceFlow id="e_2_1" sourceRef="P3a" targetRef="P3b" />
+    <bpmn:sequenceFlow id="e_join_0" sourceRef="P1b" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="e_join_1" sourceRef="P2b" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="e_join_2" sourceRef="P3b" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="f_join_e" sourceRef="JOIN" targetRef="E" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P2_sources">
+    <bpmndi:BPMNPlane id="Pl_P2_sources" bpmnElement="P2_sources">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="160" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="165" y="323" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FORK_di" bpmnElement="FORK">
+        <dc:Bounds x="321" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1a_di" bpmnElement="P1a">
+        <dc:Bounds x="505" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1b_di" bpmnElement="P1b">
+        <dc:Bounds x="735" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2a_di" bpmnElement="P2a">
+        <dc:Bounds x="505" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2b_di" bpmnElement="P2b">
+        <dc:Bounds x="735" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3a_di" bpmnElement="P3a">
+        <dc:Bounds x="505" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3b_di" bpmnElement="P3b">
+        <dc:Bounds x="735" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="JOIN_di" bpmnElement="JOIN">
+        <dc:Bounds x="965" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="1149" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1122" y="330" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_s_fork_di" bpmnElement="f_s_fork">
+        <di:waypoint x="196" y="300" />
+        <di:waypoint x="321" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_0_di" bpmnElement="e_0_0">
+        <di:waypoint x="346" y="275" />
+        <di:waypoint x="346" y="150" />
+        <di:waypoint x="505" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_1_di" bpmnElement="e_0_1">
+        <di:waypoint x="685" y="150" />
+        <di:waypoint x="735" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_0_di" bpmnElement="e_1_0">
+        <di:waypoint x="371" y="300" />
+        <di:waypoint x="505" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_1_di" bpmnElement="e_1_1">
+        <di:waypoint x="685" y="300" />
+        <di:waypoint x="735" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_0_di" bpmnElement="e_2_0">
+        <di:waypoint x="346" y="325" />
+        <di:waypoint x="346" y="450" />
+        <di:waypoint x="505" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_1_di" bpmnElement="e_2_1">
+        <di:waypoint x="685" y="450" />
+        <di:waypoint x="735" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_0_di" bpmnElement="e_join_0">
+        <di:waypoint x="915" y="150" />
+        <di:waypoint x="990" y="150" />
+        <di:waypoint x="990" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_1_di" bpmnElement="e_join_1">
+        <di:waypoint x="915" y="300" />
+        <di:waypoint x="965" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_2_di" bpmnElement="e_join_2">
+        <di:waypoint x="915" y="450" />
+        <di:waypoint x="990" y="450" />
+        <di:waypoint x="990" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_join_e_di" bpmnElement="f_join_e">
+        <di:waypoint x="1015" y="300" />
+        <di:waypoint x="1149" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

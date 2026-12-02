@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P0_overview" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
+  <bpmn:process id="P0_overview" name="OMOP CDM 5.4 ETL - Master Overview (3 sources -&#62; 3 databases)" isExecutable="false">
+    <bpmn:startEvent id="S" name="Project start">
+      <bpmn:documentation>One SQL Server instance hosts three OMOP CDM v5.4 databases, one per data source.</bpmn:documentation>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="C1" name="Phase 1 - Schema + Vocabulary (x3 DB)" calledElement="P1_schema">
+      <bpmn:documentation>Create omop_1/2/3 with the complete 37-table CDM v5.4 schema and load the same OHDSI vocabulary into each.</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="C2" name="Phase 2 - Sources, Staging + Concept Mapping (x3)" calledElement="P2_sources">
+      <bpmn:documentation>Load each raw source into text-typed staging tables (INSERT ... VALUES batches) and build its source-to-standard concept map.</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="C3" name="Phase 3 - Clinical ETL into OMOP tables (x3)" calledElement="P3_etl">
+      <bpmn:documentation>Transform every staged source into the OMOP clinical/derived/health-system tables.</bpmn:documentation>
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="C4" name="Phase 4 - Keys, Constraints, Verification + Combined Output" calledElement="P4_finalize">
+      <bpmn:documentation>CDM_SOURCE row, primary keys, serial indices, FK constraints, verification script, optional move of staging tables to source_N, combined cross-database output.</bpmn:documentation>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="E" name="3 OMOP CDM DBs ready for R assessment">
+      <bpmn:incoming>f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="S" targetRef="C1" />
+    <bpmn:sequenceFlow id="f2" sourceRef="C1" targetRef="C2" />
+    <bpmn:sequenceFlow id="f3" sourceRef="C2" targetRef="C3" />
+    <bpmn:sequenceFlow id="f4" sourceRef="C3" targetRef="C4" />
+    <bpmn:sequenceFlow id="f5" sourceRef="C4" targetRef="E" />
+    <bpmn:textAnnotation id="A0">
+      <bpmn:text>SOURCES -&gt; DATABASES:  omop_1 &lt;- Kaggle healthcare dataset (55,500 admissions)  |  omop_2 &lt;- Synthea synthetic CSVs (111 patients)  |  omop_3 &lt;- Lithuanian open health data, data.gov.lt (kidney biopsy / hospitals / card usage).  Each omop_N holds the full 37-table CDM v5.4 + vocabulary; staging tables may optionally be moved to source_1/2/3.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P0_overview">
+    <bpmndi:BPMNPlane id="Pl_P0_overview" bpmnElement="P0_overview">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="152" y="198" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="140" y="247" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C1_di" bpmnElement="C1">
+        <dc:Bounds x="310" y="170" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C2_di" bpmnElement="C2">
+        <dc:Bounds x="560" y="170" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C3_di" bpmnElement="C3">
+        <dc:Bounds x="810" y="170" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C4_di" bpmnElement="C4">
+        <dc:Bounds x="1060" y="170" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="1310" y="197" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1287" y="255" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="188" y="219" />
+        <di:waypoint x="310" y="219" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="500" y="215" />
+        <di:waypoint x="560" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="750" y="215" />
+        <di:waypoint x="810" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="1000" y="215" />
+        <di:waypoint x="1060" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1250" y="214" />
+        <di:waypoint x="1310" y="214" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A0_di" bpmnElement="A0">
+        <dc:Bounds x="160" y="80" width="1100" height="70" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

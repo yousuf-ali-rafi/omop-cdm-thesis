@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P4_finalize" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.44.0">
+  <bpmn:process id="P4_finalize" name="Phase 4 - Keys, Constraints, Verification, Optional Source-split + Combined Output" isExecutable="false">
+    <bpmn:startEvent id="S" name="CDM tables loaded">
+      <bpmn:documentation>Entry after Phase 3.</bpmn:documentation>
+      <bpmn:outgoing>q1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="PK" name="Write CDM_SOURCE + apply PRIMARY KEYS (x3 DB)">
+      <bpmn:documentation>CDM_SOURCE row (name, CDM 5.4, vocabulary v5.0 27-AUG-25), then primary keys on omop_1/2/3; drop-if-exists guards make the scripts idempotent.</bpmn:documentation>
+      <bpmn:incoming>q1</bpmn:incoming>
+      <bpmn:outgoing>q2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="IDX" name="Apply INDICES (x3 DB, serial MAXDOP 1)">
+      <bpmn:documentation>Parallel index builds on the vocabulary tables hung (CXSYNC_PORT), so all index statements run serially (MAXDOP 1).</bpmn:documentation>
+      <bpmn:incoming>q2</bpmn:incoming>
+      <bpmn:outgoing>q3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="FK" name="Apply FOREIGN-KEY CONSTRAINTS (x3 DB)">
+      <bpmn:documentation>More than 100 FK constraints per database (e.g. PERSON.gender_concept_id -&gt; CONCEPT). Applied after load, they validate referential integrity and the concept mapping.</bpmn:documentation>
+      <bpmn:incoming>q3</bpmn:incoming>
+      <bpmn:incoming>q9</bpmn:incoming>
+      <bpmn:outgoing>q4</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="G" name="FK constraints valid?">
+      <bpmn:documentation>Decision: did every *_concept_id resolve to a row in CONCEPT (0 is allowed) and every FK hold?</bpmn:documentation>
+      <bpmn:incoming>q4</bpmn:incoming>
+      <bpmn:outgoing>q5</bpmn:outgoing>
+      <bpmn:outgoing>q8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:scriptTask id="SPLIT" name="Run verification + (optional) MOVE staging to source_N">
+      <bpmn:documentation>Verification script reports the unmapped share per domain and lists non-standard concept ids (empty for all three DBs). Optional: copy stg_*, s_*, map_*, src_to_concept to source_N and drop them from omop_N (dbo schema only).</bpmn:documentation>
+      <bpmn:incoming>q5</bpmn:incoming>
+      <bpmn:outgoing>q6</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="OUT" name="Run COMBINED cross-DB output (21 sections, labeled by source_database)">
+      <bpmn:documentation>01_combined_all_databases_output.sql: person counts, male/female (codes 8507/8532 + names), age bands, drugs by region, conditions shared across DBs, mapping coverage, grand summary - every row tagged with the database it came from.</bpmn:documentation>
+      <bpmn:incoming>q6</bpmn:incoming>
+      <bpmn:outgoing>q7</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="E" name="Ready for R assessment">
+      <bpmn:documentation>Three validated OMOP CDM databases + one combined cross-database result set.</bpmn:documentation>
+      <bpmn:incoming>q7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:scriptTask id="FIX" name="Fix ETL / mapping, re-run Phase 3">
+      <bpmn:documentation>Drop constraints, correct the mapping or staging, reload the affected tables, then re-apply constraints.</bpmn:documentation>
+      <bpmn:incoming>q8</bpmn:incoming>
+      <bpmn:outgoing>q9</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="q1" sourceRef="S" targetRef="PK" />
+    <bpmn:sequenceFlow id="q2" sourceRef="PK" targetRef="IDX" />
+    <bpmn:sequenceFlow id="q3" sourceRef="IDX" targetRef="FK" />
+    <bpmn:sequenceFlow id="q4" sourceRef="FK" targetRef="G" />
+    <bpmn:sequenceFlow id="q6" sourceRef="SPLIT" targetRef="OUT" />
+    <bpmn:sequenceFlow id="q7" sourceRef="OUT" targetRef="E" />
+    <bpmn:sequenceFlow id="q5" name="yes (all pass)" sourceRef="G" targetRef="SPLIT" />
+    <bpmn:sequenceFlow id="q8" name="no (failures)" sourceRef="G" targetRef="FIX" />
+    <bpmn:sequenceFlow id="q9" sourceRef="FIX" targetRef="FK" />
+    <bpmn:textAnnotation id="A4">
+      <bpmn:text>NEXT PHASE (Chapter 5): data-quality assessment in RStudio using the OHDSI tools - Achilles, DashboardExport, DataQualityDashboard + CdmOnboarding - run against omop_1/2/3 to quantify mapping coverage and plausibility.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P4_finalize">
+    <bpmndi:BPMNPlane id="Pl_P4_finalize" bpmnElement="P4_finalize">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="140" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="129" y="166" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PK_di" bpmnElement="PK">
+        <dc:Bounds x="260" y="100" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IDX_di" bpmnElement="IDX">
+        <dc:Bounds x="500" y="100" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_di" bpmnElement="FK">
+        <dc:Bounds x="740" y="100" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_di" bpmnElement="G" isMarkerVisible="true">
+        <dc:Bounds x="1010" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="999" y="77.5" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OUT_di" bpmnElement="OUT">
+        <dc:Bounds x="1400" y="100" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="1700" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1689" y="166" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FIX_di" bpmnElement="FIX">
+        <dc:Bounds x="940" y="280" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SPLIT_di" bpmnElement="SPLIT">
+        <dc:Bounds x="1135" y="100" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A4_di" bpmnElement="A4">
+        <dc:Bounds x="1160" y="330" width="540" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="q1_di" bpmnElement="q1">
+        <di:waypoint x="176" y="140" />
+        <di:waypoint x="260" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q2_di" bpmnElement="q2">
+        <di:waypoint x="440" y="140" />
+        <di:waypoint x="500" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q3_di" bpmnElement="q3">
+        <di:waypoint x="680" y="140" />
+        <di:waypoint x="740" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q9_di" bpmnElement="q9">
+        <di:waypoint x="1035" y="360" />
+        <di:waypoint x="1035" y="420" />
+        <di:waypoint x="830" y="420" />
+        <di:waypoint x="830" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q4_di" bpmnElement="q4">
+        <di:waypoint x="920" y="140" />
+        <di:waypoint x="1010" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q5_di" bpmnElement="q5">
+        <di:waypoint x="1060" y="140" />
+        <di:waypoint x="1135" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1052" y="115" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q8_di" bpmnElement="q8">
+        <di:waypoint x="1031" y="161" />
+        <di:waypoint x="1031" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="223" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q6_di" bpmnElement="q6">
+        <di:waypoint x="1325" y="140" />
+        <di:waypoint x="1400" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="q7_di" bpmnElement="q7">
+        <di:waypoint x="1600" y="140" />
+        <di:waypoint x="1700" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

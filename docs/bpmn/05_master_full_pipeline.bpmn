@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P_master" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.43.1">
+  <bpmn:process id="P_master" name="OMOP CDM 5.4 ETL - MASTER (3 sources -&gt; 3 databases, all phases inlined, final build)" isExecutable="false">
+    <bpmn:startEvent id="S" name="Project start">
+      <bpmn:documentation>One SQL Server instance hosts three OMOP CDM v5.4 databases, one per data source.</bpmn:documentation>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="DB1" name="Create DATABASE omop_1 + 37 CDM/vocab tables">
+      <bpmn:documentation>OMOP CDM v5.4 DDL for SQL Server: CREATE DATABASE omop_1 and all 37 clinical, health-system, derived, metadata and vocabulary tables (incl. empty NOTE, SPECIMEN, COST, EPISODE ... required by Achilles / DQD). No keys yet.</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="DB2" name="Create DATABASE omop_2 + 37 tables">
+      <bpmn:documentation>Identical 37-table CDM v5.4 schema for the Synthea pipeline.</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="DB3" name="Create DATABASE omop_3 + 37 tables">
+      <bpmn:documentation>Identical 37-table CDM v5.4 schema for the Lithuanian open-health-data pipeline.</bpmn:documentation>
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="VOC" name="BULK INSERT OHDSI ATHENA vocabulary into EACH DB">
+      <bpmn:documentation>Athena vocabulary v5.0 27-AUG-25: CONCEPT first; CONCEPT_RELATIONSHIP, CONCEPT_ANCESTOR, CONCEPT_SYNONYM and DRUG_STRENGTH loaded into a stage table, filtered against CONCEPT (0.2-0.3% orphan rows) and copied into omop_1, omop_2 and omop_3.</bpmn:documentation>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="FORK2" name="">
+      <bpmn:documentation>Parallel split: the three database pipelines are independent and run side by side.</bpmn:documentation>
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>e2_0</bpmn:outgoing>
+      <bpmn:outgoing>e2_2</bpmn:outgoing>
+      <bpmn:outgoing>e2_4</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:scriptTask id="P1a" name="LOAD healthcare CSV (INSERT ... VALUES) -&gt; omop_1 stg_healthcare">
+      <bpmn:documentation>SQL Server 2022 RTM: BULK INSERT / OPENROWSET failed or stalled, so the 55,500 rows are embedded as INSERT ... VALUES batches of 1,000 rows (generated once with Python) into an all-text staging table.</bpmn:documentation>
+      <bpmn:incoming>e2_0</bpmn:incoming>
+      <bpmn:outgoing>e2_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P1b" name="Build src_to_concept (free text -&#62; standard ids)">
+      <bpmn:documentation>Curated table: each diagnosis / medication label -&gt; standard SNOMED CT or RxNorm ingredient concept (e.g. Diabetes -&gt; 201820, Paracetamol -&gt; 1125315). Unmatched -&gt; 0.</bpmn:documentation>
+      <bpmn:incoming>e2_1</bpmn:incoming>
+      <bpmn:outgoing>e2j_0</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P2a" name="LOAD 7 Synthea CSVs (INSERT ... VALUES) -&gt; omop_2 s_* staging">
+      <bpmn:documentation>patients, encounters, conditions, medications, immunizations, procedures and observations embedded as INSERT ... VALUES batches into s_patients ... s_observations.</bpmn:documentation>
+      <bpmn:incoming>e2_2</bpmn:incoming>
+      <bpmn:outgoing>e2_3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P2b" name="Build code_to_standard crosswalk">
+      <bpmn:documentation>From CONCEPT + CONCEPT_RELATIONSHIP 'Maps to': each source code (SNOMED / RxNorm / CVX / LOINC) is resolved to its STANDARD concept_id; already-standard codes map to themselves.</bpmn:documentation>
+      <bpmn:incoming>e2_3</bpmn:incoming>
+      <bpmn:outgoing>e2j_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P3a" name="CLEAN + LOAD 3 gov CSVs -&gt; omop_3 stg_biopsy / stg_hospitals / stg_cardusage">
+      <bpmn:documentation>data.gov.lt (CC BY 4.0): UTF-8 with diacritics; age band 10-19 shown as 19-Oct repaired; personal codes in scientific notation replaced by a surrogate key; rows embedded as INSERT ... VALUES batches.</bpmn:documentation>
+      <bpmn:incoming>e2_4</bpmn:incoming>
+      <bpmn:outgoing>e2_5</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="P3b" name="Build gov_concept seed + validate vs CONCEPT">
+      <bpmn:documentation>Seeds standard concept_ids for diabetes mellitus, hypertension, kidney disease and kidney biopsy; any id that is not a valid STANDARD concept is degraded to 0 so later foreign-key constraints cannot fail.</bpmn:documentation>
+      <bpmn:incoming>e2_5</bpmn:incoming>
+      <bpmn:outgoing>e2j_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="JOIN2" name="">
+      <bpmn:documentation>Join: all three pipelines complete (staging + concept maps ready) before the clinical transform.</bpmn:documentation>
+      <bpmn:incoming>e2j_0</bpmn:incoming>
+      <bpmn:incoming>e2j_1</bpmn:incoming>
+      <bpmn:incoming>e2j_2</bpmn:incoming>
+      <bpmn:outgoing>f_j2_fork3</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="FORK3" name="">
+      <bpmn:documentation>Parallel split: transform each staged source into the OMOP tables, pulling concept_ids from the Phase 2 maps.</bpmn:documentation>
+      <bpmn:incoming>f_j2_fork3</bpmn:incoming>
+      <bpmn:outgoing>e3_0</bpmn:outgoing>
+      <bpmn:outgoing>e3_4</bpmn:outgoing>
+      <bpmn:outgoing>e3_8</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:scriptTask id="E1a" name="omop_1 PERSON (Male/Female -&#62; 8507/8532)">
+      <bpmn:documentation>One person = distinct (name, sex, blood type) -&gt; 48,896 persons; year_of_birth from age; gender text kept in gender_source_value.</bpmn:documentation>
+      <bpmn:incoming>e3_0</bpmn:incoming>
+      <bpmn:outgoing>e3_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1b" name="OBSERVATION_PERIOD + VISIT_OCCURRENCE">
+      <bpmn:documentation>One visit per admission; emergency/urgent -&gt; 9203, elective -&gt; 9201.</bpmn:documentation>
+      <bpmn:incoming>e3_1</bpmn:incoming>
+      <bpmn:outgoing>e3_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1c" name="CONDITION_OCCURRENCE + DRUG_EXPOSURE">
+      <bpmn:documentation>Medical Condition / Medication resolved via src_to_concept; unmatched -&gt; 0, raw text in *_source_value.</bpmn:documentation>
+      <bpmn:incoming>e3_2</bpmn:incoming>
+      <bpmn:outgoing>e3_3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1d" name="DRUG_ERA (derived)">
+      <bpmn:documentation>Collapses repeated exposures of the same drug per person.</bpmn:documentation>
+      <bpmn:incoming>e3_3</bpmn:incoming>
+      <bpmn:outgoing>e3j_0</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2a" name="omop_2 PERSON + DEATH (M/F 8507/8532; race; ethnicity)">
+      <bpmn:documentation>From s_patients; real birth date; DEATHDATE -&gt; DEATH; patient GUID -&gt; person_id map built for the child tables.</bpmn:documentation>
+      <bpmn:incoming>e3_4</bpmn:incoming>
+      <bpmn:outgoing>e3_5</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2b" name="VISIT_OCCURRENCE (+ visit map)">
+      <bpmn:documentation>Encounter class -&gt; visit_concept_id (9201/9202/9203); encounter GUID -&gt; visit_occurrence_id map.</bpmn:documentation>
+      <bpmn:incoming>e3_5</bpmn:incoming>
+      <bpmn:outgoing>e3_6</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2c" name="CONDITION / DRUG / PROCEDURE / DEVICE">
+      <bpmn:documentation>SNOMED conditions + procedures, RxNorm medications, CVX immunizations and devices resolved through code_to_standard.</bpmn:documentation>
+      <bpmn:incoming>e3_6</bpmn:incoming>
+      <bpmn:outgoing>e3_7</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2d" name="MEASUREMENT + OBSERVATION + DRUG_ERA">
+      <bpmn:documentation>Numeric LOINC -&gt; MEASUREMENT (value_as_number); textual -&gt; OBSERVATION; drug eras derived.</bpmn:documentation>
+      <bpmn:incoming>e3_7</bpmn:incoming>
+      <bpmn:outgoing>e3j_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3a" name="omop_3 PERSON (lytis vyras/moteris -&#62; 8507/8532)">
+      <bpmn:documentation>Robust date parse (style 10 mm-dd-yy + fallbacks); one row per person_id; year_of_birth fallback so the NOT NULL column never fails.</bpmn:documentation>
+      <bpmn:incoming>e3_8</bpmn:incoming>
+      <bpmn:outgoing>e3_9</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3b" name="OBSERVATION_PERIOD + VISIT + PROCEDURE (biopsy)">
+      <bpmn:documentation>Outpatient visit per biopsy event; the kidney biopsy itself -&gt; PROCEDURE_OCCURRENCE.</bpmn:documentation>
+      <bpmn:incoming>e3_9</bpmn:incoming>
+      <bpmn:outgoing>e3_10</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3c" name="CONDITION (diabetes / HTN / kidney) + DEATH">
+      <bpmn:documentation>Boolean flags and first-diagnosis date -&gt; CONDITION_OCCURRENCE; death date -&gt; DEATH.</bpmn:documentation>
+      <bpmn:incoming>e3_10</bpmn:incoming>
+      <bpmn:outgoing>e3_11</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3d" name="hospitals -&#62; CARE_SITE/LOCATION ; cardusage -&#62; OBSERVATION">
+      <bpmn:documentation>Hospitals -&gt; LOCATION and CARE_SITE; card-usage events -&gt; OBSERVATION with concept 0 (no standard concept exists).</bpmn:documentation>
+      <bpmn:incoming>e3_11</bpmn:incoming>
+      <bpmn:outgoing>e3j_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="JOIN3" name="">
+      <bpmn:documentation>Join: all clinical/derived/health-system tables populated in omop_1/2/3.</bpmn:documentation>
+      <bpmn:incoming>e3j_0</bpmn:incoming>
+      <bpmn:incoming>e3j_1</bpmn:incoming>
+      <bpmn:incoming>e3j_2</bpmn:incoming>
+      <bpmn:outgoing>p4_j3_pk</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:scriptTask id="PK" name="Write CDM_SOURCE + apply PRIMARY KEYS (x3 DB)">
+      <bpmn:documentation>CDM_SOURCE row (name, CDM 5.4, vocabulary v5.0 27-AUG-25), then primary keys on omop_1/2/3; drop-if-exists guards make the scripts idempotent.</bpmn:documentation>
+      <bpmn:incoming>p4_j3_pk</bpmn:incoming>
+      <bpmn:outgoing>p4_pk_idx</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="IDX" name="Apply INDICES (x3 DB, serial MAXDOP 1)">
+      <bpmn:documentation>Parallel index builds on the vocabulary tables hung (CXSYNC_PORT), so all index statements run serially (MAXDOP 1).</bpmn:documentation>
+      <bpmn:incoming>p4_pk_idx</bpmn:incoming>
+      <bpmn:outgoing>p4_idx_fk</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="FK" name="Apply FOREIGN-KEY CONSTRAINTS (x3 DB)">
+      <bpmn:documentation>More than 100 FK constraints per database (e.g. PERSON.gender_concept_id -&gt; CONCEPT). Applied after load, they validate referential integrity and the concept mapping.</bpmn:documentation>
+      <bpmn:incoming>p4_idx_fk</bpmn:incoming>
+      <bpmn:incoming>p4_fix_fk</bpmn:incoming>
+      <bpmn:outgoing>p4_fk_g</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="G" name="FK constraints valid?">
+      <bpmn:documentation>Decision: did every *_concept_id resolve to a row in CONCEPT (0 is allowed) and every FK hold?</bpmn:documentation>
+      <bpmn:incoming>p4_fk_g</bpmn:incoming>
+      <bpmn:outgoing>p4_g_split</bpmn:outgoing>
+      <bpmn:outgoing>p4_g_fix</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:scriptTask id="SPLIT" name="Run verification + (optional) MOVE staging to source_N">
+      <bpmn:documentation>Verification script reports the unmapped share per domain and lists non-standard concept ids (empty for all three DBs). Optional: copy stg_*, s_*, map_*, src_to_concept to source_N and drop them from omop_N (dbo schema only).</bpmn:documentation>
+      <bpmn:incoming>p4_g_split</bpmn:incoming>
+      <bpmn:outgoing>p4_split_out</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="OUT" name="Run COMBINED cross-DB output (21 sections, labeled by source_database)">
+      <bpmn:documentation>01_combined_all_databases_output.sql: person counts, male/female (codes 8507/8532 + names), age bands, drugs by region, conditions shared across DBs, mapping coverage, grand summary - every row tagged with the database it came from.</bpmn:documentation>
+      <bpmn:incoming>p4_split_out</bpmn:incoming>
+      <bpmn:outgoing>p4_out_e</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="E" name="Ready for R assessment (Chapter 5)">
+      <bpmn:documentation>Three validated OMOP CDM databases + one combined cross-database result set.</bpmn:documentation>
+      <bpmn:incoming>p4_out_e</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:scriptTask id="FIX" name="Fix ETL / mapping, re-run Phase 3">
+      <bpmn:documentation>Drop constraints, correct the mapping or staging, reload the affected tables, then re-apply constraints.</bpmn:documentation>
+      <bpmn:incoming>p4_g_fix</bpmn:incoming>
+      <bpmn:outgoing>p4_fix_fk</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="f1" sourceRef="S" targetRef="DB1" />
+    <bpmn:sequenceFlow id="f2" sourceRef="DB1" targetRef="DB2" />
+    <bpmn:sequenceFlow id="f3" sourceRef="DB2" targetRef="DB3" />
+    <bpmn:sequenceFlow id="f4" sourceRef="DB3" targetRef="VOC" />
+    <bpmn:sequenceFlow id="f5" sourceRef="VOC" targetRef="FORK2" />
+    <bpmn:sequenceFlow id="e2_0" sourceRef="FORK2" targetRef="P1a" />
+    <bpmn:sequenceFlow id="e2_1" sourceRef="P1a" targetRef="P1b" />
+    <bpmn:sequenceFlow id="e2_2" sourceRef="FORK2" targetRef="P2a" />
+    <bpmn:sequenceFlow id="e2_3" sourceRef="P2a" targetRef="P2b" />
+    <bpmn:sequenceFlow id="e2_4" sourceRef="FORK2" targetRef="P3a" />
+    <bpmn:sequenceFlow id="e2_5" sourceRef="P3a" targetRef="P3b" />
+    <bpmn:sequenceFlow id="e2j_0" sourceRef="P1b" targetRef="JOIN2" />
+    <bpmn:sequenceFlow id="e2j_1" sourceRef="P2b" targetRef="JOIN2" />
+    <bpmn:sequenceFlow id="e2j_2" sourceRef="P3b" targetRef="JOIN2" />
+    <bpmn:sequenceFlow id="f_j2_fork3" sourceRef="JOIN2" targetRef="FORK3" />
+    <bpmn:sequenceFlow id="e3_0" sourceRef="FORK3" targetRef="E1a" />
+    <bpmn:sequenceFlow id="e3_1" sourceRef="E1a" targetRef="E1b" />
+    <bpmn:sequenceFlow id="e3_2" sourceRef="E1b" targetRef="E1c" />
+    <bpmn:sequenceFlow id="e3_3" sourceRef="E1c" targetRef="E1d" />
+    <bpmn:sequenceFlow id="e3_4" sourceRef="FORK3" targetRef="E2a" />
+    <bpmn:sequenceFlow id="e3_5" sourceRef="E2a" targetRef="E2b" />
+    <bpmn:sequenceFlow id="e3_6" sourceRef="E2b" targetRef="E2c" />
+    <bpmn:sequenceFlow id="e3_7" sourceRef="E2c" targetRef="E2d" />
+    <bpmn:sequenceFlow id="e3_8" sourceRef="FORK3" targetRef="E3a" />
+    <bpmn:sequenceFlow id="e3_9" sourceRef="E3a" targetRef="E3b" />
+    <bpmn:sequenceFlow id="e3_10" sourceRef="E3b" targetRef="E3c" />
+    <bpmn:sequenceFlow id="e3_11" sourceRef="E3c" targetRef="E3d" />
+    <bpmn:sequenceFlow id="e3j_0" sourceRef="E1d" targetRef="JOIN3" />
+    <bpmn:sequenceFlow id="e3j_1" sourceRef="E2d" targetRef="JOIN3" />
+    <bpmn:sequenceFlow id="e3j_2" sourceRef="E3d" targetRef="JOIN3" />
+    <bpmn:sequenceFlow id="p4_j3_pk" sourceRef="JOIN3" targetRef="PK" />
+    <bpmn:sequenceFlow id="p4_pk_idx" sourceRef="PK" targetRef="IDX" />
+    <bpmn:sequenceFlow id="p4_idx_fk" sourceRef="IDX" targetRef="FK" />
+    <bpmn:sequenceFlow id="p4_fk_g" sourceRef="FK" targetRef="G" />
+    <bpmn:sequenceFlow id="p4_g_split" name="yes (all pass)" sourceRef="G" targetRef="SPLIT" />
+    <bpmn:sequenceFlow id="p4_g_fix" name="no (failures)" sourceRef="G" targetRef="FIX" />
+    <bpmn:sequenceFlow id="p4_fix_fk" sourceRef="FIX" targetRef="FK" />
+    <bpmn:sequenceFlow id="p4_split_out" sourceRef="SPLIT" targetRef="OUT" />
+    <bpmn:sequenceFlow id="p4_out_e" sourceRef="OUT" targetRef="E" />
+    <bpmn:textAnnotation id="A0">
+      <bpmn:text>SOURCES -&gt; DATABASES:  omop_1 &lt;- Kaggle healthcare dataset (55,500 admissions)  |  omop_2 &lt;- Synthea synthetic CSVs (111 patients)  |  omop_3 &lt;- Lithuanian open health data, data.gov.lt (kidney biopsy / hospitals / card usage).  Each omop_N holds the full 37-table CDM v5.4 + vocabulary; staging tables may optionally be moved to source_1/2/3.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="AP1">
+      <bpmn:text>PHASE 1 - Schema + Vocabulary: three schema-identical 37-table CDM databases + one shared OHDSI vocabulary = analytics written once run unchanged on any source.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="AP2">
+      <bpmn:text>PHASE 2 - Staging + Concept Mapping (x3): load each source into staging (INSERT ... VALUES) and build its concept map.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="AP3">
+      <bpmn:text>PHASE 3 - Clinical ETL (x3): MAPPING RULE - source text -&gt; *_source_value ; resolved STANDARD concept_id -&gt; *_concept_id ; unmapped -&gt; 0 (OMOP 'no matching concept'). Gender is always 8507=MALE / 8532=FEMALE.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="AP4">
+      <bpmn:text>PHASE 4 - CDM_SOURCE + keys -&gt; serial indices -&gt; FK constraints (with a valid? decision + fix-loop) -&gt; verification + optional move of staging to source_N -&gt; run the combined cross-DB output.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A4">
+      <bpmn:text>NEXT PHASE (Chapter 5): data-quality assessment in RStudio using the OHDSI tools - Achilles, DashboardExport, DataQualityDashboard + CdmOnboarding - run against omop_1/2/3 to quantify mapping coverage and plausibility.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P_master">
+    <bpmndi:BPMNPlane id="Pl_P_master" bpmnElement="P_master">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="170" y="402" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="438" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB1_di" bpmnElement="DB1">
+        <dc:Bounds x="320" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB2_di" bpmnElement="DB2">
+        <dc:Bounds x="570" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB3_di" bpmnElement="DB3">
+        <dc:Bounds x="820" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VOC_di" bpmnElement="VOC">
+        <dc:Bounds x="1070" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FORK2_di" bpmnElement="FORK2">
+        <dc:Bounds x="1350" y="395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1a_di" bpmnElement="P1a">
+        <dc:Bounds x="1480" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1b_di" bpmnElement="P1b">
+        <dc:Bounds x="1730" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2a_di" bpmnElement="P2a">
+        <dc:Bounds x="1480" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2b_di" bpmnElement="P2b">
+        <dc:Bounds x="1730" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3a_di" bpmnElement="P3a">
+        <dc:Bounds x="1480" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3b_di" bpmnElement="P3b">
+        <dc:Bounds x="1730" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="JOIN2_di" bpmnElement="JOIN2">
+        <dc:Bounds x="1980" y="395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FORK3_di" bpmnElement="FORK3">
+        <dc:Bounds x="2060" y="395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1a_di" bpmnElement="E1a">
+        <dc:Bounds x="2190" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1b_di" bpmnElement="E1b">
+        <dc:Bounds x="2440" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1c_di" bpmnElement="E1c">
+        <dc:Bounds x="2690" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1d_di" bpmnElement="E1d">
+        <dc:Bounds x="2940" y="230" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2a_di" bpmnElement="E2a">
+        <dc:Bounds x="2190" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2b_di" bpmnElement="E2b">
+        <dc:Bounds x="2440" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2c_di" bpmnElement="E2c">
+        <dc:Bounds x="2690" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2d_di" bpmnElement="E2d">
+        <dc:Bounds x="2940" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3a_di" bpmnElement="E3a">
+        <dc:Bounds x="2190" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3b_di" bpmnElement="E3b">
+        <dc:Bounds x="2440" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3c_di" bpmnElement="E3c">
+        <dc:Bounds x="2690" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3d_di" bpmnElement="E3d">
+        <dc:Bounds x="2940" y="530" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="JOIN3_di" bpmnElement="JOIN3">
+        <dc:Bounds x="3190" y="395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PK_di" bpmnElement="PK">
+        <dc:Bounds x="3270" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IDX_di" bpmnElement="IDX">
+        <dc:Bounds x="3520" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_di" bpmnElement="FK">
+        <dc:Bounds x="3770" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_di" bpmnElement="G" isMarkerVisible="true">
+        <dc:Bounds x="4020" y="395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4009" y="357.5" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SPLIT_di" bpmnElement="SPLIT">
+        <dc:Bounds x="4150" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OUT_di" bpmnElement="OUT">
+        <dc:Bounds x="4400" y="380" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="4650" y="402" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4634" y="438" width="68" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FIX_di" bpmnElement="FIX">
+        <dc:Bounds x="3970" y="600" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A0_di" bpmnElement="A0">
+        <dc:Bounds x="170" y="70" width="1700" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AP1_di" bpmnElement="AP1">
+        <dc:Bounds x="270" y="180" width="900" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AP2_di" bpmnElement="AP2">
+        <dc:Bounds x="1390" y="700" width="900" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AP3_di" bpmnElement="AP3">
+        <dc:Bounds x="2140" y="700" width="1150" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AP4_di" bpmnElement="AP4">
+        <dc:Bounds x="3270" y="220" width="900" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A4_di" bpmnElement="A4">
+        <dc:Bounds x="4150" y="600" width="540" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="206" y="420" />
+        <di:waypoint x="320" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="500" y="420" />
+        <di:waypoint x="570" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="750" y="420" />
+        <di:waypoint x="820" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="1000" y="420" />
+        <di:waypoint x="1070" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1250" y="420" />
+        <di:waypoint x="1350" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_0_di" bpmnElement="e2_0">
+        <di:waypoint x="1375" y="395" />
+        <di:waypoint x="1375" y="270" />
+        <di:waypoint x="1480" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_1_di" bpmnElement="e2_1">
+        <di:waypoint x="1660" y="270" />
+        <di:waypoint x="1730" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_2_di" bpmnElement="e2_2">
+        <di:waypoint x="1400" y="420" />
+        <di:waypoint x="1480" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_3_di" bpmnElement="e2_3">
+        <di:waypoint x="1660" y="420" />
+        <di:waypoint x="1730" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_4_di" bpmnElement="e2_4">
+        <di:waypoint x="1375" y="445" />
+        <di:waypoint x="1375" y="570" />
+        <di:waypoint x="1480" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2_5_di" bpmnElement="e2_5">
+        <di:waypoint x="1660" y="570" />
+        <di:waypoint x="1730" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2j_0_di" bpmnElement="e2j_0">
+        <di:waypoint x="1910" y="270" />
+        <di:waypoint x="2005" y="270" />
+        <di:waypoint x="2005" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2j_1_di" bpmnElement="e2j_1">
+        <di:waypoint x="1910" y="420" />
+        <di:waypoint x="1980" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e2j_2_di" bpmnElement="e2j_2">
+        <di:waypoint x="1910" y="570" />
+        <di:waypoint x="2005" y="570" />
+        <di:waypoint x="2005" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_j2_fork3_di" bpmnElement="f_j2_fork3">
+        <di:waypoint x="2030" y="420" />
+        <di:waypoint x="2060" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_0_di" bpmnElement="e3_0">
+        <di:waypoint x="2085" y="395" />
+        <di:waypoint x="2085" y="270" />
+        <di:waypoint x="2190" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_1_di" bpmnElement="e3_1">
+        <di:waypoint x="2370" y="270" />
+        <di:waypoint x="2440" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_2_di" bpmnElement="e3_2">
+        <di:waypoint x="2620" y="270" />
+        <di:waypoint x="2690" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_3_di" bpmnElement="e3_3">
+        <di:waypoint x="2870" y="270" />
+        <di:waypoint x="2940" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_4_di" bpmnElement="e3_4">
+        <di:waypoint x="2110" y="420" />
+        <di:waypoint x="2190" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_5_di" bpmnElement="e3_5">
+        <di:waypoint x="2370" y="420" />
+        <di:waypoint x="2440" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_6_di" bpmnElement="e3_6">
+        <di:waypoint x="2620" y="420" />
+        <di:waypoint x="2690" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_7_di" bpmnElement="e3_7">
+        <di:waypoint x="2870" y="420" />
+        <di:waypoint x="2940" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_8_di" bpmnElement="e3_8">
+        <di:waypoint x="2085" y="445" />
+        <di:waypoint x="2085" y="570" />
+        <di:waypoint x="2190" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_9_di" bpmnElement="e3_9">
+        <di:waypoint x="2370" y="570" />
+        <di:waypoint x="2440" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_10_di" bpmnElement="e3_10">
+        <di:waypoint x="2620" y="570" />
+        <di:waypoint x="2690" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3_11_di" bpmnElement="e3_11">
+        <di:waypoint x="2870" y="570" />
+        <di:waypoint x="2940" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3j_0_di" bpmnElement="e3j_0">
+        <di:waypoint x="3120" y="270" />
+        <di:waypoint x="3215" y="270" />
+        <di:waypoint x="3215" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3j_1_di" bpmnElement="e3j_1">
+        <di:waypoint x="3120" y="420" />
+        <di:waypoint x="3190" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e3j_2_di" bpmnElement="e3j_2">
+        <di:waypoint x="3120" y="570" />
+        <di:waypoint x="3215" y="570" />
+        <di:waypoint x="3215" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_j3_pk_di" bpmnElement="p4_j3_pk">
+        <di:waypoint x="3240" y="420" />
+        <di:waypoint x="3270" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_pk_idx_di" bpmnElement="p4_pk_idx">
+        <di:waypoint x="3450" y="420" />
+        <di:waypoint x="3520" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_idx_fk_di" bpmnElement="p4_idx_fk">
+        <di:waypoint x="3700" y="420" />
+        <di:waypoint x="3770" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_fk_g_di" bpmnElement="p4_fk_g">
+        <di:waypoint x="3950" y="420" />
+        <di:waypoint x="4020" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_g_split_di" bpmnElement="p4_g_split">
+        <di:waypoint x="4070" y="420" />
+        <di:waypoint x="4150" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4078" y="395" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_g_fix_di" bpmnElement="p4_g_fix">
+        <di:waypoint x="4043" y="443" />
+        <di:waypoint x="4043" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4015" y="497" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_fix_fk_di" bpmnElement="p4_fix_fk">
+        <di:waypoint x="4060" y="680" />
+        <di:waypoint x="4060" y="740" />
+        <di:waypoint x="3860" y="740" />
+        <di:waypoint x="3860" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_split_out_di" bpmnElement="p4_split_out">
+        <di:waypoint x="4330" y="420" />
+        <di:waypoint x="4400" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p4_out_e_di" bpmnElement="p4_out_e">
+        <di:waypoint x="4580" y="420" />
+        <di:waypoint x="4650" y="420" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

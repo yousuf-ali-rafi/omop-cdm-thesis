@@ -1,0 +1,321 @@
+"cdm_table","scid","cid","n_rows","source_name","stored_name","target_name","related","basis","similarity","meaning_mismatch"
+"CONDITION_OCCURRENCE",30753,30753,409,"Esophagitis","Esophagitis","Esophagitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",81893,81893,413,"Ulcerative colitis","Ulcerative colitis","Ulcerative colitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4056621,4056621,33,"Recurrent urinary tract infection","Recurrent urinary tract infection","Recurrent urinary tract infection",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4237458,4237458,492,"Fracture of clavicle","Fracture of clavicle","Fracture of clavicle",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4294548,4294548,939,"Acute bacterial sinusitis","Acute bacterial sinusitis","Acute bacterial sinusitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4310024,4310024,388,"Angiodysplasia of stomach","Angiodysplasia of stomach","Angiodysplasia of stomach",1,"source concept",1,0
+"CONDITION_OCCURRENCE",80180,80180,2694,"Osteoarthritis","Osteoarthritis","Osteoarthritis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",140673,140673,31,"Hypothyroidism","Hypothyroidism","Hypothyroidism",1,"source concept",1,0
+"CONDITION_OCCURRENCE",35208414,192671,479,"Gastrointestinal hemorrhage, unspecified","Gastrointestinal hemorrhage","Gastrointestinal hemorrhage",1,"source concept",1,0
+"CONDITION_OCCURRENCE",321042,321042,138,"Cardiac arrest","Cardiac arrest","Cardiac arrest",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4094814,4094814,46,"Bullet wound","Bullet wound","Bullet wound",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4142905,4142905,263,"Fracture of rib","Fracture of rib","Fracture of rib",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4280726,4280726,25,"Seasonal allergic rhinitis","Seasonal allergic rhinitis","Seasonal allergic rhinitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4283893,4283893,1001,"Sinusitis","Sinusitis","Sinusitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",44782520,44782520,3,"Chronic paralysis due to lesion of spinal cord","Chronic paralysis due to lesion of spinal cord","Chronic paralysis due to lesion of spinal cord",1,"source concept",1,0
+"CONDITION_OCCURRENCE",258780,258780,48,"Emphysematous bronchitis","Emphysematous bronchitis","Emphysematous bronchitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",313217,313217,137,"Atrial fibrillation","Atrial fibrillation","Atrial fibrillation",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4001336,4001336,70,"Concussion injury of brain","Concussion injury of brain","Concussion injury of brain",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4043241,4043241,19,"Familial Alzheimer's disease of early onset","Familial Alzheimer's disease of early onset","Familial Alzheimer's disease of early onset",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4048171,4048171,79,"Perennial allergic rhinitis with seasonal variation","Perennial allergic rhinitis with seasonal variation","Perennial allergic rhinitis with seasonal variation",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4113008,4113008,500,"Laceration of hand","Laceration of hand","Laceration of hand",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4116491,4116491,482,"Urinary tract infection caused by Escherichia coli","Urinary tract infection caused by Escherichia coli","Urinary tract infection caused by Escherichia coli",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4218389,4218389,825,"Whiplash injury to neck","Whiplash injury to neck","Whiplash injury to neck",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4285898,4285898,380,"Polyp of colon","Polyp of colon","Polyp of colon",1,"source concept",1,0
+"CONDITION_OCCURRENCE",40479768,40479768,80,"Injury of anterior cruciate ligament","Injury of anterior cruciate ligament","Injury of anterior cruciate ligament",1,"source concept",1,0
+"CONDITION_OCCURRENCE",378419,378419,117,"Alzheimer's disease","Alzheimer's disease","Alzheimer's disease",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4051466,4051466,96,"Childhood asthma","Childhood asthma","Childhood asthma",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4059173,4059173,464,"Fracture of ankle","Fracture of ankle","Fracture of ankle",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4066995,4066995,3,"Fracture of vertebral column with spinal cord injury","Fracture of vertebral column with spinal cord injury","Fracture of vertebral column with spinal cord injury",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4266809,4266809,405,"Diverticular disease","Diverticular disease","Diverticular disease",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4296204,4296204,384,"Epidermal burn of skin","Epidermal burn of skin","Epidermal burn of skin",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4329847,4329847,67,"Myocardial infarction","Myocardial infarction","Myocardial infarction",1,"source concept",1,0
+"CONDITION_OCCURRENCE",40481087,40481087,17268,"Viral sinusitis","Viral sinusitis","Viral sinusitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",40486433,40486433,64,"Perennial allergic rhinitis","Perennial allergic rhinitis","Perennial allergic rhinitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",28060,28060,2656,"Streptococcal sore throat","Streptococcal sore throat","Streptococcal sore throat",1,"source concept",1,0
+"CONDITION_OCCURRENCE",80502,80502,171,"Osteoporosis","Osteoporosis","Osteoporosis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",198809,198809,35,"Acute cholecystitis","Acute cholecystitis","Acute cholecystitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",255848,255848,52,"Pneumonia","Pneumonia","Pneumonia",1,"source concept",1,0
+"CONDITION_OCCURRENCE",378001,378001,1013,"Concussion with no loss of consciousness","Concussion with no loss of consciousness","Concussion with no loss of consciousness",1,"source concept",1,0
+"CONDITION_OCCURRENCE",440086,440086,253,"Child attention deficit disorder","Child attention deficit disorder","Child attention deficit disorder",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4048695,4048695,23,"Fracture of vertebral column without spinal cord injury","Fracture of vertebral column without spinal cord injury","Fracture of vertebral column without spinal cord injury",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4155034,4155034,507,"Laceration of forearm","Laceration of forearm","Laceration of forearm",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4278672,4278672,569,"Fracture of forearm","Fracture of forearm","Fracture of forearm",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4296205,4296205,229,"Partial thickness burn","Partial thickness burn","Partial thickness burn",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4299128,4299128,24,"Full thickness burn","Full thickness burn","Full thickness burn",1,"source concept",1,0
+"CONDITION_OCCURRENCE",81151,81151,1915,"Sprain of ankle","Sprain of ankle","Sprain of ankle",1,"source concept",1,0
+"CONDITION_OCCURRENCE",133834,133834,54,"Atopic dermatitis","Atopic dermatitis","Atopic dermatitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",134438,134438,113,"Contact dermatitis","Contact dermatitis","Contact dermatitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",195588,195588,322,"Cystitis","Cystitis","Cystitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",196456,196456,35,"Gallstone","Gallstone","Gallstone",1,"source concept",1,0
+"CONDITION_OCCURRENCE",260139,260139,8184,"Acute bronchitis","Acute bronchitis","Acute bronchitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",261325,261325,77,"Pulmonary emphysema","Pulmonary emphysema","Pulmonary emphysema",1,"source concept",1,0
+"CONDITION_OCCURRENCE",380378,380378,30,"Epilepsy","Epilepsy","Epilepsy",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4027663,4027663,802,"Peptic ulcer","Peptic ulcer","Peptic ulcer",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4146173,4146173,266,"Injury of tendon of the rotator cuff of shoulder","Injury of tendon of the rotator cuff of shoulder","Injury of tendon of the rotator cuff of shoulder",1,"source concept",1,0
+"CONDITION_OCCURRENCE",78272,78272,770,"Sprain of wrist","Sprain of wrist","Sprain of wrist",1,"source concept",1,0
+"CONDITION_OCCURRENCE",198199,198199,9,"Pyelonephritis","Pyelonephritis","Pyelonephritis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",317009,317009,5,"Asthma","Asthma","Asthma",1,"source concept",1,0
+"CONDITION_OCCURRENCE",439777,439777,102,"Anemia","Anemia","Anemia",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4035415,4035415,83,"Tear of meniscus of knee","Tear of meniscus of knee","Tear of meniscus of knee",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4166590,4132546,27,"Brain damage - traumatic","Traumatic brain injury","Traumatic brain injury",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4149245,4149245,80,"Rupture of patellar tendon","Rupture of patellar tendon","Rupture of patellar tendon",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4152936,4152936,499,"Laceration of thigh","Laceration of thigh","Laceration of thigh",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4156265,4156265,497,"Facial laceration","Facial laceration","Facial laceration",1,"source concept",1,0
+"CONDITION_OCCURRENCE",40480160,40480160,77,"Osteoporotic fracture","Osteoporotic fracture","Osteoporotic fracture",1,"source concept",1,0
+"CONDITION_OCCURRENCE",80809,80809,18,"Rheumatoid arthritis","Rheumatoid arthritis","Rheumatoid arthritis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",257012,257012,825,"Chronic sinusitis","Chronic sinusitis","Chronic sinusitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",317576,317576,191,"Coronary arteriosclerosis","Coronary arteriosclerosis","Coronary arteriosclerosis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",372328,372328,3605,"Otitis media","Otitis media","Otitis media",1,"source concept",1,0
+"CONDITION_OCCURRENCE",375671,375671,265,"Concussion with loss of consciousness","Concussion with loss of consciousness","Concussion with loss of consciousness",1,"source concept",1,0
+"CONDITION_OCCURRENCE",381316,381316,224,"Cerebrovascular accident","Cerebrovascular accident","Cerebrovascular accident",1,"source concept",1,0
+"CONDITION_OCCURRENCE",440448,440448,157,"Appendicitis","Appendicitis","Appendicitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4029498,4029498,79,"Seizure disorder","Seizure disorder","Seizure disorder",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4084167,4084167,161,"Acute allergic reaction","Acute allergic reaction","Acute allergic reaction",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4109685,4109685,484,"Laceration of foot","Laceration of foot","Laceration of foot",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4112343,4112343,10217,"Acute viral pharyngitis","Acute viral pharyngitis","Acute viral pharyngitis",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4134304,4134304,493,"Fracture subluxation of wrist","Fracture subluxation of wrist","Fracture subluxation of wrist",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4166224,4166224,41,"Rupture of appendix","Rupture of appendix","Rupture of appendix",1,"source concept",1,0
+"CONDITION_OCCURRENCE",4230399,4230399,138,"Closed fracture of hip","Closed fracture of hip","Closed fracture of hip",1,"source concept",1,0
+"CONDITION_OCCURRENCE",40479422,40479422,113,"Injury of medial collateral ligament of knee","Injury of medial collateral ligament of knee","Injury of medial collateral ligament of knee",1,"source concept",1,0
+"DRUG_EXPOSURE",1115171,1115171,1159,"naproxen sodium 220 MG Oral Tablet","naproxen sodium 220 MG Oral Tablet","naproxen sodium 220 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",44923712,1118084,1844,"celecoxib 200 MG Oral Capsule [Celebrex]","celecoxib","celecoxib 200 MG Oral Capsule [Celebrex]",1,"source concept",0.2,0
+"DRUG_EXPOSURE",1150837,1150837,7,"terfenadine 60 MG Oral Tablet","terfenadine 60 MG Oral Tablet","terfenadine 60 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19006318,19006318,1142,"penicillin G 375 MG/ML Injectable Solution","penicillin G 375 MG/ML Injectable Solution","penicillin G 375 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19018935,19018935,137,"digoxin 0.125 MG Oral Tablet","digoxin 0.125 MG Oral Tablet","digoxin 0.125 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19023398,19023398,3,"sevoflurane 1000 MG/ML Inhalation Solution","sevoflurane 1000 MG/ML Inhalation Solution","sevoflurane 1000 MG/ML Inhalation Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19073183,19073183,205,"amoxicillin 250 MG Oral Capsule","amoxicillin 250 MG Oral Capsule","amoxicillin 250 MG Oral Capsule",1,"source concept",1,0
+"DRUG_EXPOSURE",19077344,19077344,6,"ferrous sulfate 325 MG Oral Tablet","ferrous sulfate 325 MG Oral Tablet","ferrous sulfate 325 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19089061,19089061,4,"prednisone 2.5 MG [Deltasone]","prednisone 2.5 MG [Deltasone]","prednisone 2.5 MG [Deltasone]",1,"source concept",1,0
+"DRUG_EXPOSURE",19133768,19133768,71,"acetaminophen 750 MG / hydrocodone bitartrate 7.5 MG Oral Tablet","acetaminophen 750 MG / hydrocodone bitartrate 7.5 MG Oral Tablet","acetaminophen 750 MG / hydrocodone bitartrate 7.5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40169216,40169216,101,"120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler","120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler","120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler",1,"source concept",1,0
+"DRUG_EXPOSURE",40213251,40213251,422,"varicella virus vaccine","varicella virus vaccine","varicella virus vaccine",1,"source concept",1,0
+"DRUG_EXPOSURE",40220386,40220386,35,"100 ML propofol 10 MG/ML Injection","100 ML propofol 10 MG/ML Injection","100 ML propofol 10 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",46275916,46275916,142,"1 ML epinephrine 1 MG/ML Injection","1 ML epinephrine 1 MG/ML Injection","1 ML epinephrine 1 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",19057271,19057271,1,"lorazepam 2 MG/ML Injectable Solution","lorazepam 2 MG/ML Injectable Solution","lorazepam 2 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19075001,19075001,123,"cefuroxime 250 MG Oral Tablet","cefuroxime 250 MG Oral Tablet","cefuroxime 250 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19079524,19079524,35,"sodium chloride 9 MG/ML Injectable Solution","sodium chloride 9 MG/ML Injectable Solution","sodium chloride 9 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19126352,19126352,209,"nitroglycerin 0.4 MG/ACTUAT Mucosal Spray","nitroglycerin 0.4 MG/ACTUAT Mucosal Spray","nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",1,"source concept",1,0
+"DRUG_EXPOSURE",19128263,19128263,7,"{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...","{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...","{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...",1,"source concept",1,0
+"DRUG_EXPOSURE",19133679,19133679,4,"{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",1,"source concept",1,0
+"DRUG_EXPOSURE",40163554,40163554,137,"warfarin sodium 5 MG Oral Tablet","warfarin sodium 5 MG Oral Tablet","warfarin sodium 5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40165015,40165015,367,"meperidine hydrochloride 50 MG Oral Tablet","meperidine hydrochloride 50 MG Oral Tablet","meperidine hydrochloride 50 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40220960,40220960,217,"alteplase 100 MG Injection","alteplase 100 MG Injection","alteplase 100 MG Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",40223768,40223768,14,"donepezil hydrochloride 10 MG Oral Tablet","donepezil hydrochloride 10 MG Oral Tablet","donepezil hydrochloride 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40229134,40229134,1993,"acetaminophen 21.7 MG/ML / dextromethorphan hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution","acetaminophen 21.7 MG/ML / dextromethorphan hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution","acetaminophen 21.7 MG/ML / dextromethorphan hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",44816277,44816277,3,"168 HR ethinyl estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System","168 HR ethinyl estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System","168 HR ethinyl estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System",1,"source concept",1,0
+"DRUG_EXPOSURE",1519937,1519937,6,"etonogestrel 68 MG Drug Implant","etonogestrel 68 MG Drug Implant","etonogestrel 68 MG Drug Implant",1,"source concept",1,0
+"DRUG_EXPOSURE",1545959,1545959,57,"atorvastatin 80 MG Oral Tablet","atorvastatin 80 MG Oral Tablet","atorvastatin 80 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19019979,19019979,381,"ibuprofen 100 MG Oral Tablet","ibuprofen 100 MG Oral Tablet","ibuprofen 100 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19023423,19023423,5,"desflurane 990 MG/ML Inhalant Solution","desflurane 990 MG/ML Inhalant Solution","desflurane 1000 MG/ML Inhalation Solution",0,"source concept",1,0
+"DRUG_EXPOSURE",19059056,19059056,4380,"aspirin 81 MG Oral Tablet","aspirin 81 MG Oral Tablet","aspirin 81 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19077572,19077572,83,"galantamine 4 MG Oral Tablet","galantamine 4 MG Oral Tablet","galantamine 4 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19112599,19112599,72,"chlorpheniramine maleate 2 MG/ML Oral Solution","chlorpheniramine maleate 2 MG/ML Oral Solution","chlorpheniramine maleate 2 MG/ML Oral Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19129144,19129144,12,"{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]",1,"source concept",1,0
+"DRUG_EXPOSURE",19134077,19134077,27,"cyclosporine, modified 100 MG [Neoral]","cyclosporine, modified 100 MG [Neoral]","cyclosporine, modified 100 MG [Neoral]",1,"source concept",1,0
+"DRUG_EXPOSURE",35605482,35605482,70,"2 ML ondansetron 2 MG/ML Injection","2 ML ondansetron 2 MG/ML Injection","2 ML ondansetron 2 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",40213160,40213160,7977,"poliovirus vaccine, inactivated","poliovirus vaccine, inactivated","poliovirus vaccine, inactivated",1,"source concept",1,0
+"DRUG_EXPOSURE",40213227,40213227,7430,"tetanus and diphtheria toxoids, adsorbed, preservative free, for adult use (5 Lf of tetanus toxoid and 2 Lf of diphtheria toxoid)","tetanus and diphtheria toxoids, adsorbed, preservative free, for adult use (5 Lf of tetanus toxoid and 2 Lf of diphtheria toxoid)","tetanus and diphtheria toxoids, adsorbed, preservative free, for adult use (5 Lf of tetanus toxoid and 2 Lf of diphtheria toxoid)",1,"source concept",1,0
+"DRUG_EXPOSURE",40213260,40213260,2125,"zoster vaccine, live","zoster vaccine, live","zoster vaccine, live",1,"source concept",1,0
+"DRUG_EXPOSURE",40223774,40223774,23,"donepezil hydrochloride 23 MG [Aricept]","donepezil hydrochloride 23 MG [Aricept]","donepezil hydrochloride 23 MG [Aricept]",1,"source concept",1,0
+"DRUG_EXPOSURE",40236824,40236824,810,"phenazopyridine hydrochloride 100 MG Oral Tablet","phenazopyridine hydrochloride 100 MG Oral Tablet","phenazopyridine hydrochloride 100 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",42902245,42902245,84,"{5 (ethinyl estradiol 0.02 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ethinyl estradiol 0.03 MG / norethindrone acetate 1 MG Oral Tablet) / 9 (ethinyl estradiol 0.035 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ferrous fumarate 75 MG Oral...","{5 (ethinyl estradiol 0.02 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ethinyl estradiol 0.03 MG / norethindrone acetate 1 MG Oral Tablet) / 9 (ethinyl estradiol 0.035 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ferrous fumarate 75 MG Oral...","{5 (ethinyl estradiol 0.02 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ethinyl estradiol 0.03 MG / norethindrone acetate 1 MG Oral Tablet) / 9 (ethinyl estradiol 0.035 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ferrous fumarate 75 MG Oral...",1,"source concept",1,0
+"DRUG_EXPOSURE",46233710,46233710,61,"doxycycline monohydrate 100 MG Oral Tablet","doxycycline monohydrate 100 MG Oral Tablet","doxycycline monohydrate 100 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",964261,964261,16,"vitamin B12 5 MG/ML Injectable Solution","vitamin B12 5 MG/ML Injectable Solution","vitamin B12 5 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",1150771,1150771,26,"astemizole 10 MG Oral Tablet","astemizole 10 MG Oral Tablet","astemizole 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",1154615,1154615,101,"200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler","200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler","200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler",1,"source concept",1,0
+"DRUG_EXPOSURE",19019273,19019273,18,"naproxen 500 MG Oral Tablet","naproxen 500 MG Oral Tablet","naproxen 500 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19059528,19059528,7,"alfentanil","alfentanil","alfentanil",1,"source concept",1,0
+"DRUG_EXPOSURE",19076374,19076374,1,"diazepam 5 MG/ML Injectable Solution","diazepam 5 MG/ML Injectable Solution","diazepam 5 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",40173590,40173590,129,"alendronic acid 10 MG Oral Tablet","alendronic acid 10 MG Oral Tablet","alendronic acid 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40213198,40213198,453,"pneumococcal conjugate vaccine, 13 valent","pneumococcal conjugate vaccine, 13 valent","pneumococcal conjugate vaccine, 13 valent",1,"source concept",1,0
+"DRUG_EXPOSURE",40213296,40213296,3211,"hepatitis A vaccine, adult dosage","hepatitis A vaccine, adult dosage","hepatitis A vaccine, adult dosage",1,"source concept",1,0
+"DRUG_EXPOSURE",40232448,40232448,105,"diphenhydramine hydrochloride 25 MG Oral Tablet","diphenhydramine hydrochloride 25 MG Oral Tablet","diphenhydramine hydrochloride 25 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",42707627,42707627,35,"rocuronium bromide 10 MG/ML Injectable Solution","rocuronium bromide 10 MG/ML Injectable Solution","rocuronium bromide 10 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",43012036,43012036,3,"chlorpheniramine maleate 4 MG Oral Tablet","chlorpheniramine maleate 4 MG Oral Tablet","chlorpheniramine maleate 4 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",45892894,45892894,26,"24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 28 MG Extended Release Oral Capsule","24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 28 MG Extended Release Oral Capsule","24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 28 MG Extended Release Oral Capsule",1,"source concept",1,0
+"DRUG_EXPOSURE",46275444,46275444,35,"piperacillin 4000 MG / tazobactam 500 MG Injection","piperacillin 4000 MG / tazobactam 500 MG Injection","piperacillin 4000 MG / tazobactam 500 MG Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",782047,782047,27,"isoflurane 999 MG/ML Inhalation Solution","isoflurane 999 MG/ML Inhalation Solution","isoflurane 999 MG/ML Inhalation Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",920300,920300,810,"nitrofurantoin 5 MG/ML Oral Suspension","nitrofurantoin 5 MG/ML Oral Suspension","nitrofurantoin 5 MG/ML Oral Suspension",1,"source concept",1,0
+"DRUG_EXPOSURE",920334,920334,125,"nitrofurantoin, macrocrystals 50 MG Oral Capsule","nitrofurantoin, macrocrystals 50 MG Oral Capsule","nitrofurantoin, macrocrystals 50 MG Oral Capsule",1,"source concept",1,0
+"DRUG_EXPOSURE",1310034,1310034,128,"3 ML amiodarone hydrochloride 50 MG/ML Prefilled Syringe","3 ML amiodarone hydrochloride 50 MG/ML Prefilled Syringe","3 ML amiodarone hydrochloride 50 MG/ML Prefilled Syringe",1,"source concept",1,0
+"DRUG_EXPOSURE",1332419,1332419,179,"amlodipine 5 MG Oral Tablet","amlodipine 5 MG Oral Tablet","amlodipine 5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19016749,19016749,16,"remifentanil","remifentanil","remifentanil",1,"source concept",1,0
+"DRUG_EXPOSURE",19074841,19074841,58,"12 HR cefaclor 500 MG Extended Release Oral Tablet","12 HR cefaclor 500 MG Extended Release Oral Tablet","12 HR cefaclor 500 MG Extended Release Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19074843,19074843,87,"cefaclor 250 MG Oral Capsule","cefaclor 250 MG Oral Capsule","cefaclor 250 MG Oral Capsule",1,"source concept",1,0
+"DRUG_EXPOSURE",19078219,19078219,4,"sufentanil","sufentanil","sufentanil",1,"source concept",1,0
+"DRUG_EXPOSURE",19133873,19133873,1719,"penicillin V potassium 250 MG Oral Tablet","penicillin V potassium 250 MG Oral Tablet","penicillin V potassium 250 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19133905,19133905,1087,"penicillin V potassium 500 MG Oral Tablet","penicillin V potassium 500 MG Oral Tablet","penicillin V potassium 500 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40171902,40171902,137,"verapamil hydrochloride 40 MG","verapamil hydrochloride 40 MG","verapamil hydrochloride 40 MG",1,"source concept",1,0
+"DRUG_EXPOSURE",40213180,40213180,49,"meningococcal polysaccharide (groups A, C, Y and W-135) diphtheria toxoid conjugate vaccine (MCV4P)","meningococcal polysaccharide (groups A, C, Y and W-135) diphtheria toxoid conjugate vaccine (MCV4P)","meningococcal polysaccharide (groups A, C, Y and W-135) diphtheria toxoid conjugate vaccine (MCV4P)",1,"source concept",1,0
+"DRUG_EXPOSURE",40213314,40213314,1413,"Haemophilus influenzae type b vaccine, PRP-OMP conjugate","Haemophilus influenzae type b vaccine, PRP-OMP conjugate","Haemophilus influenzae type b vaccine, PRP-OMP conjugate",1,"source concept",1,0
+"DRUG_EXPOSURE",40224805,40224805,59,"1 ML medroxyprogesterone acetate 150 MG/ML Injection","1 ML medroxyprogesterone acetate 150 MG/ML Injection","1 ML medroxyprogesterone acetate 150 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",40231925,40231925,306,"acetaminophen 325 MG / oxycodone hydrochloride 5 MG Oral Tablet","acetaminophen 325 MG / oxycodone hydrochloride 5 MG Oral Tablet","acetaminophen 325 MG / oxycodone hydrochloride 5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40236446,40236446,66,"methylphenidate hydrochloride 20 MG Oral Tablet","methylphenidate hydrochloride 20 MG Oral Tablet","methylphenidate hydrochloride 20 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",43012754,43012754,29,"levonorgestrel 0.00354 MG/HR Drug Implant","levonorgestrel 0.00354 MG/HR Drug Implant","levonorgestrel 0.00354 MG/HR Drug Implant",1,"source concept",1,0
+"DRUG_EXPOSURE",836659,836659,10,"tacrine 10 MG Oral Capsule","tacrine 10 MG Oral Capsule","tacrine 10 MG Oral Capsule",1,"source concept",1,0
+"DRUG_EXPOSURE",1107882,1107882,8,"loratadine 10 MG Oral Tablet","loratadine 10 MG Oral Tablet","loratadine 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",1154029,1154029,8,"fentanyl","fentanyl","fentanyl",1,"source concept",1,0
+"DRUG_EXPOSURE",1594382,1594382,29,"NDA020800 0.3 ML epinephrine 1 MG/ML Auto-Injector","NDA020800 0.3 ML epinephrine 1 MG/ML Auto-Injector","NDA020800 0.3 ML epinephrine 1 MG/ML Auto-Injector",1,"source concept",1,0
+"DRUG_EXPOSURE",19008572,19008572,175,"hydrocortisone 10 MG/ML Topical Cream","hydrocortisone 10 MG/ML Topical Cream","hydrocortisone 10 MG/ML Topical Cream",1,"source concept",1,0
+"DRUG_EXPOSURE",19115351,19115351,91,"diazepam 5 MG [Valium]","diazepam 5 MG [Valium]","diazepam 5 MG [Valium]",1,"source concept",1,0
+"DRUG_EXPOSURE",19129655,19129655,488,"ampicillin 100 MG/ML Injectable Solution","ampicillin 100 MG/ML Injectable Solution","ampicillin 100 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",35605858,35605858,35,"1 ML morphine sulfate 5 MG/ML Injection","1 ML morphine sulfate 5 MG/ML Injection","1 ML morphine sulfate 5 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",40169281,40169281,119,"60 ACTUAT fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler","60 ACTUAT fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler","60 ACTUAT fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",1,"source concept",1,0
+"DRUG_EXPOSURE",40174880,40174880,31,"levothyroxine sodium 0.075 MG Oral Tablet","levothyroxine sodium 0.075 MG Oral Tablet","levothyroxine sodium 0.075 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40213201,40213201,714,"pneumococcal polysaccharide vaccine, 23 valent","pneumococcal polysaccharide vaccine, 23 valent","pneumococcal polysaccharide vaccine, 23 valent",1,"source concept",1,0
+"DRUG_EXPOSURE",40222846,40222846,41,"memantine hydrochloride 2 MG/ML Oral Solution","memantine hydrochloride 2 MG/ML Oral Solution","memantine hydrochloride 2 MG/ML Oral Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",40243436,40243436,142,"1 ML atropine sulfate 1 MG/ML Injection","1 ML atropine sulfate 1 MG/ML Injection","1 ML atropine sulfate 1 MG/ML Injection",1,"source concept",1,0
+"DRUG_EXPOSURE",45011828,1124300,850,"diclofenac sodium 75 MG Delayed Release Oral Tablet","diclofenac","diclofenac sodium 75 MG Delayed Release Oral Tablet",1,"source concept",0.166666666666667,0
+"DRUG_EXPOSURE",1127078,1127078,2158,"acetaminophen 160 MG Oral Tablet","acetaminophen 160 MG Oral Tablet","acetaminophen 160 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19080464,1367571,35,"heparin sodium, porcine","heparin","heparin",1,"source concept",1,0
+"DRUG_EXPOSURE",1551192,1551192,161,"prednisone 5 MG Oral Tablet","prednisone 5 MG Oral Tablet","prednisone 5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",1713671,1713671,3851,"amoxicillin 250 MG / clavulanate 125 MG Oral Tablet","amoxicillin 250 MG / clavulanate 125 MG Oral Tablet","amoxicillin 250 MG / clavulanate 125 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19074679,19074679,60,"carbamazepine 20 MG/ML Oral Suspension [Tegretol]","carbamazepine 20 MG/ML Oral Suspension [Tegretol]","carbamazepine 20 MG/ML Oral Suspension [Tegretol]",1,"source concept",1,0
+"DRUG_EXPOSURE",19075601,19075601,363,"clopidogrel 75 MG Oral Tablet","clopidogrel 75 MG Oral Tablet","clopidogrel 75 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19078924,19078924,33,"midazolam 1 MG/ML Injectable Solution","midazolam 1 MG/ML Injectable Solution","midazolam 1 MG/ML Injectable Solution",1,"source concept",1,0
+"DRUG_EXPOSURE",19128009,19128009,6,"{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) } Pack [Seasonique]","{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) } Pack [Seasonique]","{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) } Pack [Seasonique]",1,"source concept",1,0
+"DRUG_EXPOSURE",19132304,19132304,8,"levonorgestrel 0.000833 MG/HR Intrauterine System [Mirena]","levonorgestrel 0.000833 MG/HR Intrauterine System [Mirena]","levonorgestrel 0.000833 MG/HR Intrauterine System [Mirena]",1,"source concept",1,0
+"DRUG_EXPOSURE",40162522,40162522,312,"acetaminophen 325 MG / hydrocodone bitartrate 7.5 MG Oral Tablet","acetaminophen 325 MG / hydrocodone bitartrate 7.5 MG Oral Tablet","acetaminophen 325 MG / hydrocodone bitartrate 7.5 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",43012433,43012433,6,"21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]","21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]","21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",1,"source concept",1,0
+"DRUG_EXPOSURE",1127433,1127433,9365,"acetaminophen 325 MG Oral Tablet","acetaminophen 325 MG Oral Tablet","acetaminophen 325 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",1539411,1539411,182,"simvastatin 20 MG Oral Tablet","simvastatin 20 MG Oral Tablet","simvastatin 20 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19007333,19007333,14,"methotrexate 10 MG Oral Tablet","methotrexate 10 MG Oral Tablet","methotrexate 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19073188,19073188,253,"amoxicillin 500 MG Oral Tablet","amoxicillin 500 MG Oral Tablet","amoxicillin 500 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19078461,19078461,1767,"ibuprofen 200 MG Oral Tablet","ibuprofen 200 MG Oral Tablet","ibuprofen 200 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",19127904,19127904,6,"{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]","{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]","{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]",1,"source concept",1,0
+"DRUG_EXPOSURE",19127922,19127922,16,"{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]","{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]",1,"source concept",1,0
+"DRUG_EXPOSURE",19128022,19128022,449,"{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...","{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...","{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack...",1,"source concept",1,0
+"DRUG_EXPOSURE",19128065,19128065,1056,"{7 (inert ingredients 1 MG Oral Tablet) / 21 (mestranol 0.05 MG / norethindrone 1 MG Oral Tablet) } Pack [Norinyl 1+50 28 Day]","{7 (inert ingredients 1 MG Oral Tablet) / 21 (mestranol 0.05 MG / norethindrone 1 MG Oral Tablet) } Pack [Norinyl 1+50 28 Day]","{7 (inert ingredients 1 MG Oral Tablet) / 21 (mestranol 0.05 MG / norethindrone 1 MG Oral Tablet) } Pack [Norinyl 1+50 28 Day]",1,"source concept",1,0
+"DRUG_EXPOSURE",40213306,40213306,1916,"hepatitis B vaccine, adult dosage","hepatitis B vaccine, adult dosage","hepatitis B vaccine, adult dosage",1,"source concept",1,0
+"DRUG_EXPOSURE",40223834,40223834,10,"fexofenadine hydrochloride 60 MG Oral Tablet","fexofenadine hydrochloride 60 MG Oral Tablet","fexofenadine hydrochloride 60 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",40228214,40228214,3,"cetirizine hydrochloride 10 MG Oral Tablet","cetirizine hydrochloride 10 MG Oral Tablet","cetirizine hydrochloride 10 MG Oral Tablet",1,"source concept",1,0
+"DRUG_EXPOSURE",46233988,46233988,480,"doxycycline monohydrate 50 MG Oral Tablet","doxycycline monohydrate 50 MG Oral Tablet","doxycycline monohydrate 50 MG Oral Tablet",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4163872,4163872,652,"Plain X-ray of chest","Plain X-ray of chest","Plain X-ray of chest",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4108705,4108705,3,"Intravenous blood transfusion of packed cells","Intravenous blood transfusion of packed cells","Intravenous blood transfusion of packed cells",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4163971,4163971,35,"Laparoscopic cholecystectomy","Laparoscopic cholecystectomy","Laparoscopic cholecystectomy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4243062,4243062,493,"Radiography of wrist","Radiography of wrist","Plain X-ray of wrist region",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4043071,4043071,2820,"Cognitive and behavioral therapy","Cognitive and behavioral therapy","Cognitive and behavioral therapy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4197460,4197460,161,"Injection of epinephrine","Injection of epinephrine","epinephrine",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",40492359,40492359,142,"Insertion of biventricular implantable cardioverter defibrillator","Insertion of biventricular implantable cardioverter defibrillator","Implantation of cardiac resynchronization defibrillator system",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4078793,4078793,1342,"Direct current cardioversion","Direct current cardioversion","Direct current cardioversion",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4125906,4125906,2487,"Suture open wound","Suture open wound","Suture open wound",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4170947,4170947,1789,"Bone immobilization","Bone immobilization","Bone immobilization",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4230209,4230209,1,"Psychiatric follow-up","Psychiatric follow-up","Psychiatric follow-up",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4330583,4330583,61,"Vasectomy","Vasectomy","Vasectomy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4062501,4062501,101,"Asthma screening","Asthma screening","Asthma screening",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4151422,4151422,1659,"Sputum examination","Sputum examination","Sputum examination",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4202451,4202451,245,"Fluoroscopy guided percutaneous mechanical thrombectomy of portal vein with contrast","Fluoroscopy guided percutaneous mechanical thrombectomy of portal vein with contrast","Fluoroscopy guided percutaneous mechanical thrombectomy of portal vein with contrast",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4216130,4216130,74,"Percutaneous coronary intervention","Percutaneous coronary intervention","Percutaneous coronary intervention",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4242997,4242997,3,"Cholecystectomy","Cholecystectomy","Cholecystectomy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",42535580,42535580,35,"Ultrasonography of abdomen, right upper quadrant and epigastrium","Ultrasonography of abdomen, right upper quadrant and epigastrium","Ultrasonography of abdomen, right upper quadrant and epigastrium",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",44805732,44805732,13,"Reinsertion of subcutaneous contraceptive","Reinsertion of subcutaneous contraceptive","Reinsertion of subcutaneous contraceptive",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4024289,4024289,464,"Radiography of ankle","Radiography of ankle","Plain X-ray of ankle region",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4037675,4037675,102,"Brief general examination","Brief general examination","Brief general examination",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4057420,4057420,438,"Catheter ablation of tissue of heart","Catheter ablation of tissue of heart","Catheter ablation of tissue of heart",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4058899,4058899,492,"Plain X-ray of clavicle","Plain X-ray of clavicle","Plain X-ray of clavicle",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4059978,4059978,35,"Implantation of subcutaneous contraceptive","Implantation of subcutaneous contraceptive","Implantation of subcutaneous contraceptive",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4198190,4198190,157,"Appendectomy","Appendectomy","Appendectomy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4199276,4199276,20,"Removal of subcutaneous contraceptive","Removal of subcutaneous contraceptive","Removal of subcutaneous contraceptive",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4323902,4323902,17,"Lung volume reduction surgery","Lung volume reduction surgery","Lung volume reduction surgery",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4337138,4337138,21,"Transplant of lung","Transplant of lung","Transplant of lung",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",44783196,44783196,269,"Surgical manipulation of joint of knee","Surgical manipulation of joint of knee","Surgical manipulation of joint of knee",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4107731,4107731,17520,"Subcutaneous immunotherapy","Subcutaneous immunotherapy","Subcutaneous immunotherapy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4117038,4117038,12,"Ligation of bilateral fallopian tubes","Ligation of bilateral fallopian tubes","Ligation of bilateral fallopian tubes",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4163951,4163951,35,"Electrocardiographic procedure","Electrocardiographic procedure","Electrocardiographic procedure",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4181917,4181917,133,"Electroencephalogram","Electroencephalogram","Electroencephalogram",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4186930,4186930,66,"Replacement of intrauterine contraceptive device","Replacement of intrauterine contraceptive device","Replacement of intrauterine contraceptive device",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4195803,4195803,655,"Bone density scan","Bone density scan","Bone density scan",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4293740,4293740,499,"Injection of tetanus antitoxin","Injection of tetanus antitoxin","Injection of tetanus antitoxin",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4295880,4295880,908,"Intramuscular injection","Intramuscular injection","Intramuscular injection",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4301346,4301346,27,"Surgical manipulation of shoulder joint","Surgical manipulation of shoulder joint","Surgical manipulation of shoulder joint",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4326177,4326177,102,"Medication reconciliation","Medication reconciliation","Medication reconciliation",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4010253,4010253,130,"Nasal sinus endoscopy","Nasal sinus endoscopy","Nasal sinus endoscopy",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4035793,4035793,908,"Pulmonary rehabilitation","Pulmonary rehabilitation","Pulmonary rehabilitation",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4047491,4047491,569,"Radiography of humerus","Radiography of humerus","Plain X-ray of humerus",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4145310,4145310,138,"Pelvis X-ray","Pelvis X-ray","Plain X-ray of pelvis",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4187458,4187458,102,"Review of systems","Review of systems","Review of systems",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4191853,4191853,704,"Allergy screening test","Allergy screening test","Allergy screening test",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4202832,4202832,35,"Intubation","Intubation","Intubation",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4234705,4234705,1,"Evaluation of psychiatric state of patient","Evaluation of psychiatric state of patient","Evaluation of psychiatric state of patient",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4238715,4238715,138,"Removal of intrauterine device","Removal of intrauterine device",NA,0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4252419,4252419,356,"Radiologic examination of knee","Radiologic examination of knee","Plain X-ray of knee region",0,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4275113,4275113,166,"Insertion of intrauterine contraceptive device","Insertion of intrauterine contraceptive device","Insertion of intrauterine contraceptive device",1,"source concept",1,0
+"PROCEDURE_OCCURRENCE",4336464,4336464,74,"Coronary artery bypass graft","Coronary artery bypass graft","Coronary artery bypass graft",1,"source concept",1,0
+"MEASUREMENT",3000876,3000876,704,"Codfish IgE Ab [Units/volume] in Serum","Codfish IgE Ab [Units/volume] in Serum","Codfish IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",40766240,40766240,1046,"Are you covered by health insurance or some other kind of health care plan [PhenX]","Are you covered by health insurance or some other kind of health care plan [PhenX]","Are you covered by health insurance or some other kind of health care plan [PhenX]",1,"source concept",1,0
+"MEASUREMENT",40769194,40769194,110,"Percentage area affected by eczema Lower extremity - bilateral [PhenX]","Percentage area affected by eczema Lower extremity - bilateral [PhenX]","Percentage area affected by eczema Lower extremity - bilateral [PhenX]",1,"source concept",1,0
+"MEASUREMENT",3006906,3006906,35,"Calcium [Mass/volume] in Serum or Plasma","Calcium [Mass/volume] in Serum or Plasma","Calcium [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3006923,3006923,35,"Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma","Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma","Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3019406,3019406,704,"Latex IgE Ab [Units/volume] in Serum","Latex IgE Ab [Units/volume] in Serum","Latex IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3049273,3049273,655,"DXA Radius and Ulna [T-score] Bone density","DXA Radius and Ulna [T-score] Bone density","DXA Radius and Ulna [T-score] Bone density",1,"source concept",1,0
+"MEASUREMENT",3006322,3006322,12873,"Oral temperature","Oral temperature","Oral temperature",1,"source concept",1,0
+"MEASUREMENT",3014576,3014576,35,"Chloride [Moles/volume] in Serum or Plasma","Chloride [Moles/volume] in Serum or Plasma","Chloride [Moles/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3015076,3015076,704,"Soybean IgE Ab [Units/volume] in Serum","Soybean IgE Ab [Units/volume] in Serum","Soybean IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3021226,3021226,704,"Shrimp IgE Ab [Units/volume] in Serum","Shrimp IgE Ab [Units/volume] in Serum","Shrimp IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3028833,3028833,35,"Bilirubin.total [Mass/volume] in Blood","Bilirubin.total [Mass/volume] in Blood","Bilirubin.total [Mass/volume] in Blood",1,"source concept",1,0
+"MEASUREMENT",3004501,3004501,35,"Glucose [Mass/volume] in Serum or Plasma","Glucose [Mass/volume] in Serum or Plasma","Glucose [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3023430,3023430,704,"Cat dander IgE Ab [Units/volume] in Serum","Cat dander IgE Ab [Units/volume] in Serum","Cat dander IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3026361,3026361,35,"Erythrocytes [#/volume] in Blood","Erythrocytes [#/volume] in Blood","Erythrocytes [#/volume] in Blood",1,"source concept",1,0
+"MEASUREMENT",3027231,3027231,704,"Wheat IgE Ab [Units/volume] in Serum","Wheat IgE Ab [Units/volume] in Serum","Wheat IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3051031,3051031,1046,"History of Hospitalizations+Outpatient visits Narrative","History of Hospitalizations+Outpatient visits Narrative","History of Hospitalizations+Outpatient visits Narrative",1,"source concept",1,0
+"MEASUREMENT",4133840,4133840,2320,"Spirometry","Spirometry","Spirometry",1,"source concept",1,0
+"MEASUREMENT",3000963,3000963,137,"Hemoglobin [Mass/volume] in Blood","Hemoglobin [Mass/volume] in Blood","Hemoglobin [Mass/volume] in Blood",1,"source concept",1,0
+"MEASUREMENT",3002385,3002385,35,"Erythrocyte [DistWidth] in Red Blood Cells","Erythrocyte [DistWidth] in Red Blood Cells","Erythrocyte [DistWidth] in Red Blood Cells",1,"source concept",1,0
+"MEASUREMENT",3009201,3009201,31,"Thyrotropin [Units/volume] in Serum or Plasma","Thyrotropin [Units/volume] in Serum or Plasma","Thyrotropin [Units/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3013682,3013682,35,"Urea nitrogen [Mass/volume] in Serum or Plasma","Urea nitrogen [Mass/volume] in Serum or Plasma","Urea nitrogen [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3014599,3014599,704,"Egg white IgE Ab [Units/volume] in Serum","Egg white IgE Ab [Units/volume] in Serum","Egg white IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3035995,3035995,35,"Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma","Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma","Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3001488,3001488,704,"Cow milk IgE Ab [Units/volume] in Serum","Cow milk IgE Ab [Units/volume] in Serum","Cow milk IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3006734,3006734,704,"White Oak IgE Ab [Units/volume] in Serum","White Oak IgE Ab [Units/volume] in Serum","White Oak IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3007461,3007461,35,"Platelets [#/volume] in Blood","Platelets [#/volume] in Blood","Platelets [#/volume] in Blood",1,"source concept",1,0
+"MEASUREMENT",3009542,3009542,137,"Hematocrit [Volume Fraction] of Blood by calculation","Hematocrit [Volume Fraction] of Blood by calculation","Hematocrit [Volume Fraction] of Blood by calculation",1,"source concept",1,0
+"MEASUREMENT",3011505,3011505,2320,"FEV1/FVC","FEV1/FVC","FEV1/FVC",1,"source concept",1,0
+"MEASUREMENT",3023103,3023103,35,"Potassium [Moles/volume] in Serum or Plasma","Potassium [Moles/volume] in Serum or Plasma","Potassium [Moles/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",4024958,4024958,5507,"Throat culture","Throat culture","Throat culture",1,"source concept",1,0
+"MEASUREMENT",21494966,21494966,35,"Physical findings of Abdomen by Palpation","Physical findings of Abdomen by Palpation","Physical findings of Abdomen by Palpation",1,"source concept",1,0
+"MEASUREMENT",40769179,40769179,110,"Percentage area affected by eczema Head and Neck [PhenX]","Percentage area affected by eczema Head and Neck [PhenX]","Percentage area affected by eczema Head and Neck [PhenX]",1,"source concept",1,0
+"MEASUREMENT",3001247,3001247,704,"Common Ragweed IgE Ab [Units/volume] in Serum","Common Ragweed IgE Ab [Units/volume] in Serum","Common Ragweed IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3012494,3012494,704,"Peanut IgE Ab [Units/volume] in Serum","Peanut IgE Ab [Units/volume] in Serum","Peanut IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3016723,3016723,35,"Creatinine [Mass/volume] in Serum or Plasma","Creatinine [Mass/volume] in Serum or Plasma","Creatinine [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3019550,3019550,35,"Sodium [Moles/volume] in Serum or Plasma","Sodium [Moles/volume] in Serum or Plasma","Sodium [Moles/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3024561,3024561,35,"Albumin [Mass/volume] in Serum or Plasma","Albumin [Mass/volume] in Serum or Plasma","Albumin [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3027970,3027970,35,"Globulin [Mass/volume] in Serum by calculation","Globulin [Mass/volume] in Serum by calculation","Globulin [Mass/volume] in Serum by calculation",1,"source concept",1,0
+"MEASUREMENT",3036780,3036780,704,"American house dust mite IgE Ab [Units/volume] in Serum","American house dust mite IgE Ab [Units/volume] in Serum","American house dust mite IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",40758406,40758406,1046,"HIV status","HIV status","HIV status",1,"source concept",1,0
+"MEASUREMENT",40769184,40769184,110,"Percentage area affected by eczema Upper extremity - bilateral [PhenX]","Percentage area affected by eczema Upper extremity - bilateral [PhenX]","Percentage area affected by eczema Upper extremity - bilateral [PhenX]",1,"source concept",1,0
+"MEASUREMENT",46235214,46235214,1046,"Sexual orientation","Sexual orientation","Sexual orientation",1,"source concept",1,0
+"MEASUREMENT",3005136,3005136,704,"Cladosporium herbarum IgE Ab [Units/volume] in Serum","Cladosporium herbarum IgE Ab [Units/volume] in Serum","Cladosporium herbarum IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3006451,3006451,704,"Walnut IgE Ab [Units/volume] in Serum","Walnut IgE Ab [Units/volume] in Serum","Walnut IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3008598,3008598,31,"Thyroxine (T4) free [Mass/volume] in Serum or Plasma","Thyroxine (T4) free [Mass/volume] in Serum or Plasma","Thyroxine (T4) free [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3010813,3010813,35,"Leukocytes [#/volume] in Blood","Leukocytes [#/volume] in Blood","Leukocytes [#/volume] in Blood",1,"source concept",1,0
+"MEASUREMENT",3013721,3013721,35,"Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma","Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma","Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3015632,3015632,35,"Carbon dioxide, total [Moles/volume] in Serum or Plasma","Carbon dioxide, total [Moles/volume] in Serum or Plasma","Carbon dioxide, total [Moles/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3020630,3020630,35,"Protein [Mass/volume] in Serum or Plasma","Protein [Mass/volume] in Serum or Plasma","Protein [Mass/volume] in Serum or Plasma",1,"source concept",1,0
+"MEASUREMENT",3020655,3020655,704,"Honey bee IgE Ab [Units/volume] in Serum","Honey bee IgE Ab [Units/volume] in Serum","Honey bee IgE Ab [Units/volume] in Serum",1,"source concept",1,0
+"MEASUREMENT",3024731,3024731,35,"MCV [Entitic mean volume] in Red Blood Cells","MCV [Entitic mean volume] in Red Blood Cells","MCV [Entitic mean volume] in Red Blood Cells",1,"source concept",1,0
+"MEASUREMENT",3045716,3045716,35,"Anion gap in Serum or Plasma by calculation","Anion gap in Serum or Plasma by calculation","Anion gap in Serum or Plasma by calculation",1,"source concept",1,0
+"MEASUREMENT",4052083,4052083,4088,"Measurement of respiratory function","Measurement of respiratory function","Respiratory function",0,"source concept",1,0
+"MEASUREMENT",40769189,40769189,110,"Percentage area affected by eczema Trunk [PhenX]","Percentage area affected by eczema Trunk [PhenX]","Percentage area affected by eczema Trunk [PhenX]",1,"source concept",1,0
+"OBSERVATION",433644,433644,93,"Allergy to shellfish","Allergy to shellfish","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",438614,438614,33,"Allergy to nut","Allergy to nut","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",439406,439406,149,"Allergy to animal dander","Allergy to animal dander","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",442116,442116,37,"Allergy to edible egg","Allergy to edible egg","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",443279,443279,1,"Attempted suicide by cutting or stabbing","Attempted suicide by cutting or stabbing","Attempted suicide by cutting or stabbing",1,"source concept",1,0
+"OBSERVATION",4048169,4048169,103,"Allergy to dust mite protein","Allergy to dust mite protein","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4102123,4102123,40,"Allergy to latex","Allergy to latex","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4139681,4139681,32,"Allergy to dairy food","Allergy to dairy food",NA,0,"source concept",1,0
+"OBSERVATION",4163874,4163874,67,"History of myocardial infarction","History of myocardial infarction","History of event",0,"source concept",1,0
+"OBSERVATION",4168004,4168004,1,"Burn injury","Burn injury","Burn injury",1,"source concept",1,0
+"OBSERVATION",4169137,4169137,38,"Allergy to wheat","Allergy to wheat","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4174876,4174876,42,"Allergy to bee venom","Allergy to bee venom","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4219399,4219399,36,"Allergy to fish","Allergy to fish","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4240902,4240902,50,"Allergy to peanut","Allergy to peanut","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4302207,4302207,110,"Allergy to grass pollen","Allergy to grass pollen","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4304110,4304110,152,"Allergy to mold","Allergy to mold","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4306014,4306014,108,"Allergy to tree pollen","Allergy to tree pollen","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",4323208,4323208,157,"History of appendectomy","History of appendectomy","History of event",0,"source concept",1,0
+"OBSERVATION",4324181,4324181,138,"History of cardiac arrest","History of cardiac arrest","History of event",0,"source concept",1,0
+"OBSERVATION",37017711,37017711,11,"Allergy to soy","Allergy to soy","Allergic disposition",0,"source concept",1,0
+"OBSERVATION",45766064,45766064,79,"History of single seizure","History of single seizure","History of event",0,"source concept",1,0

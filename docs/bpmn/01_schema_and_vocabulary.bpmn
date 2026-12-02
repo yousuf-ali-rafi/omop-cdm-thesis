@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P1_schema" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
+  <bpmn:process id="P1_schema" name="Phase 1 - Schema + Vocabulary (build omop_1/2/3 with 37 tables, load OHDSI vocabulary)" isExecutable="false">
+    <bpmn:startEvent id="S" name="Start">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="DB1" name="Create DATABASE omop_1 + 37 CDM/vocab tables">
+      <bpmn:documentation>OMOP CDM v5.4 DDL for SQL Server: CREATE DATABASE omop_1 and all 37 clinical, health-system, derived, metadata and vocabulary tables (incl. empty NOTE, SPECIMEN, COST, EPISODE ... required by Achilles / DQD). No keys yet.</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="DB2" name="Create DATABASE omop_2 + 37 tables">
+      <bpmn:documentation>Identical 37-table CDM v5.4 schema for the Synthea pipeline.</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="DB3" name="Create DATABASE omop_3 + 37 tables">
+      <bpmn:documentation>Identical 37-table CDM v5.4 schema for the Lithuanian open-health-data pipeline.</bpmn:documentation>
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="VOC" name="BULK INSERT OHDSI ATHENA vocabulary into EACH DB">
+      <bpmn:documentation>Athena vocabulary v5.0 27-AUG-25: CONCEPT first; CONCEPT_RELATIONSHIP, CONCEPT_ANCESTOR, CONCEPT_SYNONYM and DRUG_STRENGTH loaded into a stage table, filtered against CONCEPT (0.2-0.3% orphan rows) and copied into omop_1, omop_2 and omop_3.</bpmn:documentation>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="E" name="Schema + vocabulary ready (3 DBs)">
+      <bpmn:documentation>All three databases now have identical schema and the same OHDSI vocabulary - the basis for cross-database comparability.</bpmn:documentation>
+      <bpmn:incoming>f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="S" targetRef="DB1" />
+    <bpmn:sequenceFlow id="f2" sourceRef="DB1" targetRef="DB2" />
+    <bpmn:sequenceFlow id="f3" sourceRef="DB2" targetRef="DB3" />
+    <bpmn:sequenceFlow id="f4" sourceRef="DB3" targetRef="VOC" />
+    <bpmn:sequenceFlow id="f5" sourceRef="VOC" targetRef="E" />
+    <bpmn:textAnnotation id="A1">
+      <bpmn:text>Concept of operations: three schema-identical CDM databases + one shared vocabulary = analytics written once run unchanged on any source.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P1_schema">
+    <bpmndi:BPMNPlane id="Pl_P1_schema" bpmnElement="P1_schema">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="160" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="165" y="231" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB1_di" bpmnElement="DB1">
+        <dc:Bounds x="298" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB2_di" bpmnElement="DB2">
+        <dc:Bounds x="528" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DB3_di" bpmnElement="DB3">
+        <dc:Bounds x="758" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VOC_di" bpmnElement="VOC">
+        <dc:Bounds x="988" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="1218" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1194" y="230" width="83" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="196" y="200" />
+        <di:waypoint x="298" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="478" y="200" />
+        <di:waypoint x="528" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="708" y="200" />
+        <di:waypoint x="758" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="938" y="200" />
+        <di:waypoint x="988" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1168" y="200" />
+        <di:waypoint x="1218" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A1_di" bpmnElement="A1">
+        <dc:Bounds x="290" y="80" width="820" height="55" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

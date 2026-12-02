@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_P3_etl" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
+  <bpmn:process id="P3_etl" name="Phase 3 - Clinical ETL into the OMOP Tables (x3, concept-correct)" isExecutable="false">
+    <bpmn:startEvent id="S" name="Start">
+      <bpmn:documentation>Phase 3 transforms each staged source into the OMOP tables, pulling concept_ids from the maps built in Phase 2.</bpmn:documentation>
+      <bpmn:outgoing>f_s_fork</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="FORK" name="">
+      <bpmn:documentation>Parallel split: the three database pipelines are independent and run side by side.</bpmn:documentation>
+      <bpmn:incoming>f_s_fork</bpmn:incoming>
+      <bpmn:outgoing>e_0_0</bpmn:outgoing>
+      <bpmn:outgoing>e_1_0</bpmn:outgoing>
+      <bpmn:outgoing>e_2_0</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:scriptTask id="E1a" name="omop_1 PERSON (Male/Female -&#62; 8507/8532)">
+      <bpmn:documentation>One person = distinct (name, sex, blood type) -&gt; 48,896 persons; year_of_birth from age; gender text kept in gender_source_value.</bpmn:documentation>
+      <bpmn:incoming>e_0_0</bpmn:incoming>
+      <bpmn:outgoing>e_0_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1b" name="OBSERVATION_PERIOD + VISIT_OCCURRENCE">
+      <bpmn:documentation>One visit per admission; emergency/urgent -&gt; 9203, elective -&gt; 9201.</bpmn:documentation>
+      <bpmn:incoming>e_0_1</bpmn:incoming>
+      <bpmn:outgoing>e_0_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1c" name="CONDITION_OCCURRENCE + DRUG_EXPOSURE">
+      <bpmn:documentation>Medical Condition / Medication resolved via src_to_concept; unmatched -&gt; 0, raw text in *_source_value.</bpmn:documentation>
+      <bpmn:incoming>e_0_2</bpmn:incoming>
+      <bpmn:outgoing>e_0_3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E1d" name="DRUG_ERA (derived)">
+      <bpmn:documentation>Collapses repeated exposures of the same drug per person.</bpmn:documentation>
+      <bpmn:incoming>e_0_3</bpmn:incoming>
+      <bpmn:outgoing>e_join_0</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2a" name="omop_2 PERSON + DEATH (M/F 8507/8532; race; ethnicity)">
+      <bpmn:documentation>From s_patients; real birth date; DEATHDATE -&gt; DEATH; patient GUID -&gt; person_id map built for the child tables.</bpmn:documentation>
+      <bpmn:incoming>e_1_0</bpmn:incoming>
+      <bpmn:outgoing>e_1_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2b" name="VISIT_OCCURRENCE (+ visit map)">
+      <bpmn:documentation>Encounter class -&gt; visit_concept_id (9201/9202/9203); encounter GUID -&gt; visit_occurrence_id map.</bpmn:documentation>
+      <bpmn:incoming>e_1_1</bpmn:incoming>
+      <bpmn:outgoing>e_1_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2c" name="CONDITION / DRUG / PROCEDURE / DEVICE">
+      <bpmn:documentation>SNOMED conditions + procedures, RxNorm medications, CVX immunizations and devices resolved through code_to_standard.</bpmn:documentation>
+      <bpmn:incoming>e_1_2</bpmn:incoming>
+      <bpmn:outgoing>e_1_3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E2d" name="MEASUREMENT + OBSERVATION + DRUG_ERA">
+      <bpmn:documentation>Numeric LOINC -&gt; MEASUREMENT (value_as_number); textual -&gt; OBSERVATION; drug eras derived.</bpmn:documentation>
+      <bpmn:incoming>e_1_3</bpmn:incoming>
+      <bpmn:outgoing>e_join_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3a" name="omop_3 PERSON (lytis vyras/moteris -&#62; 8507/8532)">
+      <bpmn:documentation>Robust date parse (style 10 mm-dd-yy + fallbacks); one row per person_id; year_of_birth fallback so the NOT NULL column never fails.</bpmn:documentation>
+      <bpmn:incoming>e_2_0</bpmn:incoming>
+      <bpmn:outgoing>e_2_1</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3b" name="OBSERVATION_PERIOD + VISIT + PROCEDURE (biopsy)">
+      <bpmn:documentation>Outpatient visit per biopsy event; the kidney biopsy itself -&gt; PROCEDURE_OCCURRENCE.</bpmn:documentation>
+      <bpmn:incoming>e_2_1</bpmn:incoming>
+      <bpmn:outgoing>e_2_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3c" name="CONDITION (diabetes / HTN / kidney) + DEATH">
+      <bpmn:documentation>Boolean flags and first-diagnosis date -&gt; CONDITION_OCCURRENCE; death date -&gt; DEATH.</bpmn:documentation>
+      <bpmn:incoming>e_2_2</bpmn:incoming>
+      <bpmn:outgoing>e_2_3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="E3d" name="hospitals -&#62; CARE_SITE/LOCATION ; cardusage -&#62; OBSERVATION">
+      <bpmn:documentation>Hospitals -&gt; LOCATION and CARE_SITE; card-usage events -&gt; OBSERVATION with concept 0 (no standard concept exists).</bpmn:documentation>
+      <bpmn:incoming>e_2_3</bpmn:incoming>
+      <bpmn:outgoing>e_join_2</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="JOIN" name="">
+      <bpmn:documentation>Join: all three pipelines complete before the next phase.</bpmn:documentation>
+      <bpmn:incoming>e_join_0</bpmn:incoming>
+      <bpmn:incoming>e_join_1</bpmn:incoming>
+      <bpmn:incoming>e_join_2</bpmn:incoming>
+      <bpmn:outgoing>f_join_e</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:endEvent id="E" name="All clinical tables populated (omop_1/2/3)">
+      <bpmn:documentation>Clinical, derived and health-system tables are loaded in all three databases.</bpmn:documentation>
+      <bpmn:incoming>f_join_e</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_s_fork" sourceRef="S" targetRef="FORK" />
+    <bpmn:sequenceFlow id="e_0_0" sourceRef="FORK" targetRef="E1a" />
+    <bpmn:sequenceFlow id="e_0_1" sourceRef="E1a" targetRef="E1b" />
+    <bpmn:sequenceFlow id="e_0_2" sourceRef="E1b" targetRef="E1c" />
+    <bpmn:sequenceFlow id="e_0_3" sourceRef="E1c" targetRef="E1d" />
+    <bpmn:sequenceFlow id="e_1_0" sourceRef="FORK" targetRef="E2a" />
+    <bpmn:sequenceFlow id="e_1_1" sourceRef="E2a" targetRef="E2b" />
+    <bpmn:sequenceFlow id="e_1_2" sourceRef="E2b" targetRef="E2c" />
+    <bpmn:sequenceFlow id="e_1_3" sourceRef="E2c" targetRef="E2d" />
+    <bpmn:sequenceFlow id="e_2_0" sourceRef="FORK" targetRef="E3a" />
+    <bpmn:sequenceFlow id="e_2_1" sourceRef="E3a" targetRef="E3b" />
+    <bpmn:sequenceFlow id="e_2_2" sourceRef="E3b" targetRef="E3c" />
+    <bpmn:sequenceFlow id="e_2_3" sourceRef="E3c" targetRef="E3d" />
+    <bpmn:sequenceFlow id="e_join_0" sourceRef="E1d" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="e_join_1" sourceRef="E2d" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="e_join_2" sourceRef="E3d" targetRef="JOIN" />
+    <bpmn:sequenceFlow id="f_join_e" sourceRef="JOIN" targetRef="E" />
+    <bpmn:textAnnotation id="A3">
+      <bpmn:text>MAPPING RULE (all 3 pipelines): source text -&gt; *_source_value ; resolved STANDARD concept_id -&gt; *_concept_id ; unmapped -&gt; 0 (OMOP 'no matching concept'). Gender is always 8507=MALE / 8532=FEMALE.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Di_P3_etl">
+    <bpmndi:BPMNPlane id="Pl_P3_etl" bpmnElement="P3_etl">
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="160" y="282" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FORK_di" bpmnElement="FORK">
+        <dc:Bounds x="321" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1a_di" bpmnElement="E1a">
+        <dc:Bounds x="505" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1b_di" bpmnElement="E1b">
+        <dc:Bounds x="735" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1c_di" bpmnElement="E1c">
+        <dc:Bounds x="965" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1d_di" bpmnElement="E1d">
+        <dc:Bounds x="1195" y="110" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2a_di" bpmnElement="E2a">
+        <dc:Bounds x="505" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2b_di" bpmnElement="E2b">
+        <dc:Bounds x="735" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2c_di" bpmnElement="E2c">
+        <dc:Bounds x="965" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2d_di" bpmnElement="E2d">
+        <dc:Bounds x="1195" y="260" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3a_di" bpmnElement="E3a">
+        <dc:Bounds x="505" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3b_di" bpmnElement="E3b">
+        <dc:Bounds x="735" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3c_di" bpmnElement="E3c">
+        <dc:Bounds x="965" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E3d_di" bpmnElement="E3d">
+        <dc:Bounds x="1195" y="410" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="JOIN_di" bpmnElement="JOIN">
+        <dc:Bounds x="1425" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="1609" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1587" y="330" width="80" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_s_fork_di" bpmnElement="f_s_fork">
+        <di:waypoint x="196" y="300" />
+        <di:waypoint x="321" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_0_di" bpmnElement="e_0_0">
+        <di:waypoint x="346" y="275" />
+        <di:waypoint x="346" y="150" />
+        <di:waypoint x="505" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_1_di" bpmnElement="e_0_1">
+        <di:waypoint x="685" y="150" />
+        <di:waypoint x="735" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_2_di" bpmnElement="e_0_2">
+        <di:waypoint x="915" y="150" />
+        <di:waypoint x="965" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_0_3_di" bpmnElement="e_0_3">
+        <di:waypoint x="1145" y="150" />
+        <di:waypoint x="1195" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_0_di" bpmnElement="e_1_0">
+        <di:waypoint x="371" y="300" />
+        <di:waypoint x="505" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_1_di" bpmnElement="e_1_1">
+        <di:waypoint x="685" y="300" />
+        <di:waypoint x="735" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_2_di" bpmnElement="e_1_2">
+        <di:waypoint x="915" y="300" />
+        <di:waypoint x="965" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_1_3_di" bpmnElement="e_1_3">
+        <di:waypoint x="1145" y="300" />
+        <di:waypoint x="1195" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_0_di" bpmnElement="e_2_0">
+        <di:waypoint x="346" y="325" />
+        <di:waypoint x="346" y="450" />
+        <di:waypoint x="505" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_1_di" bpmnElement="e_2_1">
+        <di:waypoint x="685" y="450" />
+        <di:waypoint x="735" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_2_di" bpmnElement="e_2_2">
+        <di:waypoint x="915" y="450" />
+        <di:waypoint x="965" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_2_3_di" bpmnElement="e_2_3">
+        <di:waypoint x="1145" y="450" />
+        <di:waypoint x="1195" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_0_di" bpmnElement="e_join_0">
+        <di:waypoint x="1375" y="150" />
+        <di:waypoint x="1450" y="150" />
+        <di:waypoint x="1450" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_1_di" bpmnElement="e_join_1">
+        <di:waypoint x="1375" y="300" />
+        <di:waypoint x="1425" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e_join_2_di" bpmnElement="e_join_2">
+        <di:waypoint x="1375" y="450" />
+        <di:waypoint x="1450" y="450" />
+        <di:waypoint x="1450" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_join_e_di" bpmnElement="f_join_e">
+        <di:waypoint x="1475" y="300" />
+        <di:waypoint x="1609" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A3_di" bpmnElement="A3">
+        <dc:Bounds x="200" y="50" width="1150" height="55" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

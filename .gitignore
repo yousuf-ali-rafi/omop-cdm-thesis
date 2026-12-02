@@ -1,0 +1,18 @@
+# local settings and password - never commit
+4_quality_control/config_local.R
+.Renviron
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+errorReportSql.txt
+
+# Windows / Office
+*Zone.Identifier
+~$*
+Thumbs.db
+
+# journal manuscripts - kept local, not public
+docs/journal/

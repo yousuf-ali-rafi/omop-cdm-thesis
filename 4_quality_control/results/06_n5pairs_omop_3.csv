@@ -1,0 +1,58 @@
+"cdm_table","scid","cid","n_rows","source_name","stored_name","target_name","related","basis","similarity","meaning_mismatch"
+"CONDITION_OCCURRENCE",NA,316866,4450,"arter_hipert=TRUE","Hypertensive disorder",NA,0,"free text, not counted",0,1
+"CONDITION_OCCURRENCE",NA,201820,958,"cukr_diabet=TRUE","Diabetes mellitus",NA,0,"free text, not counted",0,1
+"CONDITION_OCCURRENCE",NA,4030518,2813,"pirma_inkst_lig_diag","Renal impairment",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,52,"FSGS primary","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,55,"Thrombotic microangiopathy","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,97,"Intersitital nephritis; focal","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,120,"Minimal NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,72,"Acute tubular necrosis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,6,"Diffuse tubular atrophy/interstitial fibrosis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,39,"FGS and/or glomerular hypertrophy","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,32,"Amyloidosis AL","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,19,"Nephrosclerosis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,7,"Sclerosing GN NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,2,"Lupus GN type I","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,190,"TBMD","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,23,"Lupus GN type II","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,115,"Diabetic glomerulosclerosis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,54,"Amyloidosis NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,73,"Amyloidosis AA","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,81,"Mesangioproliferative NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,6,"Crescentic GN immune complex","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,2,"Nephrocalcinosis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,32,"Alports syndrome","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,6,"Crescentic GN anti-GBM","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,27,"Lupus GN type IV","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,40,"MPGN II type; susp.","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,11,"FGS NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,24,"Renal oxalosis","Kidney biopsy",NA,0,"free text, not counted",0.333333333333333,0
+"PROCEDURE_OCCURRENCE",NA,4217034,18,"FSGS; NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,7,"Nephronophtisis/MCD","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,126,"Membranous nephropathy","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,8,"Crescentic GN NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,1909,"Transplant biopsy","Kidney biopsy",NA,0,"free text, not counted",0.333333333333333,0
+"PROCEDURE_OCCURRENCE",NA,4217034,109,"FSGS secondary","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,9,"Leukemic infiltrate","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,24,"Arterioscclerosis NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,2,"Pyelonephritis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,1,"Atheroembolic disease","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,2,"Normal kidney","Kidney biopsy",NA,0,"free text, not counted",0.333333333333333,0
+"PROCEDURE_OCCURRENCE",NA,4217034,55,"MPGN immune complex","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,291,"Crescentic GN pauci-immune","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,35,"Lupus GN type III","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,2,"Diffuse endocapillary GN","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,16,"MPGN paraprotein","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,571,"IgA nephropathy","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,50,"Insufficient sample","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,16,"TMA membranoproliferative","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,17,"Membranoproliferative NOS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,1,"Cast nephropathy","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,12,"Lupus GN type V","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,43,"Myeloma kidney","Kidney biopsy",NA,0,"free text, not counted",0.333333333333333,0
+"PROCEDURE_OCCURRENCE",NA,4217034,126,"MCNS","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,4,"Cortical necrosis/infarction","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,65,"Intersitital nephritis; diffuse","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,6,"Necrotising arteriitis","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,139,"MPGN I type cryo","Kidney biopsy",NA,0,"free text, not counted",0,1
+"PROCEDURE_OCCURRENCE",NA,4217034,8,"Fabry disease","Kidney biopsy",NA,0,"free text, not counted",0,1

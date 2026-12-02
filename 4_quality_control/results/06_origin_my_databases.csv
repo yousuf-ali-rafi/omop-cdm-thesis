@@ -1,0 +1,18 @@
+"database","cdm_table","origin","n"
+"omop_1","CONDITION_OCCURRENCE","Not assessable",54966
+"omop_1","DRUG_EXPOSURE","Not assessable",54966
+"omop_2","CONDITION_OCCURRENCE","Consistent",1502
+"omop_2","CONDITION_OCCURRENCE","Vocabulary",13
+"omop_2","DRUG_EXPOSURE","Consistent",5819
+"omop_2","PROCEDURE_OCCURRENCE","Consistent",9277
+"omop_2","PROCEDURE_OCCURRENCE","Vocabulary",88
+"omop_2","MEASUREMENT","Consistent",48089
+"omop_2","MEASUREMENT","Mapping",3
+"omop_2","MEASUREMENT","Source",3051
+"omop_2","OBSERVATION","Consistent",31022
+"omop_2","OBSERVATION","Mapping",112
+"omop_2","OBSERVATION","Source",32
+"omop_2","DEVICE_EXPOSURE","Consistent",7
+"omop_3","CONDITION_OCCURRENCE","Not assessable",8221
+"omop_3","PROCEDURE_OCCURRENCE","Not assessable",4874
+"omop_3","OBSERVATION","Source",88607

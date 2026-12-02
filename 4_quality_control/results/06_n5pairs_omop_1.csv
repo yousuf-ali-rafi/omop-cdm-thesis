@@ -1,0 +1,12 @@
+"cdm_table","scid","cid","n_rows","source_name","stored_name","target_name","related","basis","similarity","meaning_mismatch"
+"CONDITION_OCCURRENCE",NA,317009,9095,"Asthma","Asthma",NA,0,"free text, not counted",1,0
+"CONDITION_OCCURRENCE",NA,201820,9216,"Diabetes","Diabetes mellitus",NA,0,"free text, not counted",0.5,0
+"CONDITION_OCCURRENCE",NA,316866,9151,"Hypertension","Hypertensive disorder",NA,0,"free text, not counted",1,0
+"CONDITION_OCCURRENCE",NA,433736,9146,"Obesity","Obesity",NA,0,"free text, not counted",1,0
+"CONDITION_OCCURRENCE",NA,443392,9140,"Cancer","Malignant neoplastic disease",NA,0,"free text, not counted",1,0
+"CONDITION_OCCURRENCE",NA,4291025,9218,"Arthritis","Arthritis",NA,0,"free text, not counted",1,0
+"DRUG_EXPOSURE",NA,1545958,11038,"Lipitor","atorvastatin",NA,0,"free text, not counted",0,1
+"DRUG_EXPOSURE",NA,1177480,11023,"Ibuprofen","ibuprofen",NA,0,"free text, not counted",1,0
+"DRUG_EXPOSURE",NA,1112807,10984,"Aspirin","aspirin",NA,0,"free text, not counted",1,0
+"DRUG_EXPOSURE",NA,1125315,10965,"Paracetamol","acetaminophen",NA,0,"free text, not counted",0,1
+"DRUG_EXPOSURE",NA,1728416,10956,"Penicillin","penicillin G",NA,0,"free text, not counted",1,0

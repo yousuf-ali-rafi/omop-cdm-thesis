@@ -1,0 +1,11 @@
+"measure","value"
+"Check types",27
+"Check instances (all)",2535
+"Check instances (non-vocabulary tables)",2376
+"Fields in DQD v5.4 file",432
+"Clinical (CDM-schema) fields",360
+"Clinical fields with structural checks only",185
+"Clinical fields without plausibility check",294
+"Metadata disagreements spec vs DQD",27
+"Fields with differing ETL-convention text",275
+"Threshold justification notes (field level)",0
